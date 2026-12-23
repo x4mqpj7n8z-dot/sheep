@@ -123,7 +123,7 @@
   .lot::before{content:"";position:absolute;left:5px;right:5px;bottom:6px;height:3px;border-radius:3px;background:var(--red);opacity:.75;}
   .lot .tag{font-size:10px;letter-spacing:1px;color:#b2503f;padding-bottom:5px;margin-bottom:6px;
     border-bottom:1px solid rgba(178,80,63,.4);}
-  .lot .txt{writing-mode:vertical-rl;text-orientation:upright;font-size:18px;letter-spacing:5px;line-height:1.1;}
+  .lot .txt{writing-mode:vertical-rl;text-orientation:upright;font-size:17px;letter-spacing:3px;line-height:1.5;}
   .lot.show{animation:lotOut 2.4s cubic-bezier(.2,.8,.3,1) forwards;}
   @keyframes lotOut{
     0%{opacity:0;transform:translate(-50%,-30%) rotate(-9deg) scale(.5);}
@@ -409,7 +409,7 @@
     wishCard.classList.add('show');
   }
   var HERO_WISH=['暴富','躺赢','天天有羊','好运连连','心想事成','万事顺意','羊羊得意','福气满满','日日欢喜','岁岁无忧'];
-  var RED_WISH=['鹏霄万里','嘉祉骈臻','瑞启祯祥','景星庆云','福履绥之','腾蛟起凤','惠风呈吉','清祺永佑','鸿途肇启','安和履泰','祥辉集庆','玉宇呈祥','禄祺并至','长风送吉','澄怀纳福'];
+  var RED_WISH=['云开见朗，万事从宜','春风入怀，所愿皆来','清宁常伴，福履绵长','前路坦途，步步生光','吉人安悦，岁岁无忧','桂风送喜，时运相扶','尘羁尽散，直上青云','门纳祥光，百事和顺','时来风送，佳运相逢','否极将舒，青云有路','祥光护佑，福自天来','心诚所愿，好事频来','松风永吉，日月长安'];
   var PEEP_LINES=['嘘…我藏这儿呢','别告诉别人哦','我躲了一整年啦','给你讲个笑话：我们羊为什么不适合玩躲猫猫？','因为一紧张，就“咩”一声……比如现在。'];
   var peepCount=0;
   function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
@@ -429,7 +429,7 @@
   /* 红包羊的福签：从红包里抽出来，飘上去 */
   var lotEl=document.getElementById('lot');
   function drawLot(x,y,text){
-    lotEl.innerHTML='<span class="tag">上上签</span><span class="txt">'+text+'</span>';
+    lotEl.innerHTML='<span class="tag">上上签</span><span class="txt">'+text.replace('，','<br>')+'</span>';
     var halfW=lotEl.offsetWidth/2+8,halfH=lotEl.offsetHeight/2+8;
     x=Math.max(halfW,Math.min(x,W-halfW));
     y=Math.max(halfH,Math.min(y,H-halfH));
@@ -605,7 +605,7 @@
     }catch(e){}
   }
   var CANDY_LINES=['我什么也没吃哦','…拿去吧','好吧好吧，再分你一颗','真、真的没有了…','你看，空的','…这颗也给你？','骗你的，新年甜一点'];
-  var CANDY_LAZY=['再吃要变圆了','你敢说出去试试','明年还偷吃'];
+  var CANDY_LAZY=['再吃要变圆了','明年还偷吃','再吃就藏不住啦'];
   var candyCount=0,candyTimer=null;
   function candyTap(el){
     candyCount++;
