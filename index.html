@@ -76,6 +76,22 @@
     100%{opacity:0;transform:translate(-50%,-108%) scale(.96);}
   }
 
+  /* 红包羊抽出的福签 */
+  .lot{position:absolute;z-index:25;padding:8px 15px 8px 19px;border-radius:6px;
+    background:linear-gradient(180deg,#fffdf3,#f6e5bd);border:1px solid #d9b268;color:#8e2a21;
+    font-family:"SimSun","Noto Serif SC",serif;font-weight:700;font-size:15px;letter-spacing:2px;white-space:nowrap;
+    box-shadow:0 10px 22px rgba(90,50,30,.28),0 0 0 3px rgba(255,255,255,.45) inset;
+    opacity:0;pointer-events:none;transform:translate(-50%,-50%);}
+  .lot::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:3px;border-radius:3px;background:var(--red);opacity:.8;}
+  .lot.show{animation:lotOut 2.4s cubic-bezier(.2,.8,.3,1) forwards;}
+  @keyframes lotOut{
+    0%{opacity:0;transform:translate(-50%,-30%) rotate(-9deg) scale(.5);}
+    16%{opacity:1;transform:translate(-50%,-50%) rotate(-6deg) scale(1.06);}
+    26%{transform:translate(-50%,-54%) rotate(-6deg) scale(1);}
+    62%{opacity:1;transform:translate(-50%,-96%) rotate(-3deg) scale(1);}
+    100%{opacity:0;transform:translate(-50%,-152%) rotate(-1deg) scale(.95);}
+  }
+
   /* 祝福小卡 */
   .wish-card{position:absolute;z-index:25;width:196px;left:50%;top:26%;transform:translate(-50%,-50%) rotateY(90deg) scale(.7);opacity:0;
     background:linear-gradient(160deg,#fffdf8,#fbeed9);border:1.5px solid var(--gold-soft);border-radius:18px;padding:15px 16px 13px;
@@ -161,6 +177,7 @@
 
     <div class="egg" id="egg"><span>咩～找到我啦</span></div>
     <div class="bubble" id="bubble"></div>
+    <div class="lot" id="lot"></div>
     <div class="hint">点一点小羊，有惊喜哦</div>
   </div>
 
@@ -307,8 +324,7 @@
   var peepCount=0;
   function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
 
-  function center(el){
-    var r=el.getBoundingClientRect(),cr=stage.getBoundingClientRect();
+  function center(el){    var r=el.getBoundingClientRect(),cr=stage.getBoundingClientRect();
     return {x:r.left-cr.left+r.width/2,y:r.top-cr.top+r.height/2};
   }
 
@@ -320,6 +336,17 @@
     bubbleEl.style.top=(atY-10)+'px';
     bubbleEl.classList.remove('show');void bubbleEl.offsetWidth;bubbleEl.classList.add('show');
   }
+  /* 红包羊的福签：从红包里抽出来，飘上去 */
+  var lotEl=document.getElementById('lot');
+  function drawLot(x,y,text){
+    lotEl.textContent='上上签 · '+text;
+    var half=lotEl.offsetWidth/2+8;
+    x=Math.max(half,Math.min(x,W-half));
+    lotEl.style.left=x+'px';
+    lotEl.style.top=y+'px';
+    lotEl.classList.remove('show');void lotEl.offsetWidth;lotEl.classList.add('show');
+  }
+
   function stars(x,y,n){
     for(var i=0;i<n;i++){
       add({x:x,y:y,vx:(Math.random()-.5)*3.4,vy:Math.random()*-3.6-0.8,life:1,
@@ -360,8 +387,11 @@
       showWish('咩~'+pick(HERO_WISH)+'✨',true);
       stars(W*0.5,H*0.24,16);
     }else if(kind==='redpacket'){
-      coins(c.x,c.y,10);
-      showWish(pick(RED_WISH));
+      /* 右下举红包羊：摇一摇，抽一支福签飘出来 */
+      pop();
+      el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');
+      coins(c.x,c.y-16,6);
+      drawLot(c.x-4,c.y-38,pick(RED_WISH));
     }else if(kind==='peep'){
       /* 最下面的躲猫猫羊：连点逗它说话，第三次才肯露头 */
       peepCount++;
@@ -371,7 +401,7 @@
         egg.classList.remove('play');void egg.offsetWidth;egg.classList.add('play');
         stars(c.x,c.y,26);
       }else{
-        say(PEEP_LINES[(peepCount-1)%PEEP_LINES.length],W*0.60,H*0.945);
+        say(PEEP_LINES[(peepCount-1)%PEEP_LINES.length],W*0.60,H*0.875);
       }
     }
   }
