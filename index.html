@@ -342,7 +342,7 @@
     kk=(r<0.62)?'ginkgo':(r<0.84?'petal':'gold');
     add({type:'petal',k:kk,x:Math.random()*W,y:-12,
       vy:0.5+Math.random()*0.55,
-      size:kk==='ginkgo'?7.2+Math.random()*3.6:(kk==='gold'?3.0+Math.random()*1.8:4.6+Math.random()*3.2),
+      size:kk==='ginkgo'?8.6+Math.random()*4.4:(kk==='gold'?3.0+Math.random()*1.8:4.6+Math.random()*3.2),
       color:kk==='ginkgo'?'#e0ae32':PETAL_COLORS[Math.floor(Math.random()*PETAL_COLORS.length)],
       rot:Math.random()*360,vr:(Math.random()-.5)*5,sway:Math.random()*6.28,life:1});
   }
@@ -475,7 +475,7 @@
           ctx.quadraticCurveTo(-p.size*1.0,-p.size*0.25,0,-p.size*0.78);
           ctx.quadraticCurveTo(p.size*1.0,-p.size*0.25,0,p.size*0.6);
           ctx.fill();
-          ctx.strokeStyle='rgba(176,124,26,.55)';ctx.lineWidth=0.9;
+          ctx.strokeStyle='rgba(150,96,20,.45)';ctx.lineWidth=1.1;
           ctx.beginPath();ctx.moveTo(0,p.size*0.6);ctx.lineTo(0,-p.size*0.3);ctx.stroke();
         }else{
           ctx.fillStyle=p.color;
