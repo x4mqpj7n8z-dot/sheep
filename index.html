@@ -53,7 +53,7 @@
   .h-hero{left:50%;top:70%;width:44%;height:36%;transform:translate(-50%,-50%);z-index:4;}
   .h-candy{left:18%;top:84%;width:26%;height:24%;transform:translate(-50%,-50%);z-index:10;}
   .h-redpacket{left:83%;top:85%;width:30%;height:24%;transform:translate(-50%,-50%);z-index:10;}
-  .h-peep{left:50%;top:95%;width:28%;height:14%;transform:translate(-50%,-50%);z-index:10;}
+  .h-peep{left:60%;top:91%;width:23%;height:15%;transform:translate(-50%,-50%);z-index:11;}
 
   /* 糖掉落 */
   .candy-drop{position:absolute;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffc2d1,#ff8fb0);z-index:20;pointer-events:none;}
@@ -86,6 +86,27 @@
   .wish-card .txt{font-size:15px;font-weight:500;color:var(--ink);letter-spacing:1px;line-height:1.6;}
   .wish-card.show{animation:cardIn 2.1s cubic-bezier(.2,.8,.3,1) forwards;}
   @keyframes cardIn{0%{opacity:0;transform:translate(-50%,-50%) rotateY(90deg) scale(.7);}18%{opacity:1;transform:translate(-50%,-50%) rotateY(0) scale(1.06);}28%{transform:translate(-50%,-50%) rotateY(0) scale(1);}78%{opacity:1;}100%{opacity:0;transform:translate(-50%,-64%) scale(.95);}}
+
+  /* 主角羊的祝福：无卡片外框，像烟花散成的字 */
+  .wish-card.plain{width:auto;max-width:88%;padding:0;top:31%;background:none;border:0;border-radius:0;box-shadow:none;text-align:center;}
+  .wish-card.plain::before{display:none;}
+  .wish-card.plain .seal{display:none;}
+  .wish-card.plain .txt{font-family:"SimSun","Noto Serif SC",serif;font-weight:900;font-size:27px;letter-spacing:5px;white-space:nowrap;}
+  .wish-card.plain .txt span{display:inline-block;opacity:0;transform:scale(1.7);filter:blur(4px);
+    background:linear-gradient(180deg,#fff3b0 0%,#f5b945 38%,#d8572c 74%,#9c2b22 100%);
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;color:transparent;
+    -webkit-text-stroke:.8px rgba(105,40,28,.45);
+    animation:charPop .5s cubic-bezier(.2,.9,.3,1) forwards;}
+  @keyframes charPop{0%{opacity:0;transform:scale(1.7);filter:blur(4px) drop-shadow(0 0 10px rgba(255,190,110,.9));}70%{opacity:1;filter:blur(0) drop-shadow(0 0 14px rgba(255,170,90,.9)) drop-shadow(0 4px 10px rgba(150,70,40,.4));}100%{opacity:1;transform:scale(1);filter:blur(0) drop-shadow(0 0 14px rgba(255,170,90,.9)) drop-shadow(0 4px 10px rgba(150,70,40,.4));}}
+  .wish-card.plain.show{animation:plainIn 2.5s cubic-bezier(.2,.8,.3,1) forwards;}
+  @keyframes plainIn{
+    0%{opacity:0;transform:translate(-50%,-50%) scale(.9);}
+    14%{opacity:1;transform:translate(-50%,-50%) scale(1.03);}
+    24%{transform:translate(-50%,-50%) scale(1);}
+    80%{opacity:1;transform:translate(-50%,-52%) scale(1.02);}
+    100%{opacity:0;transform:translate(-50%,-64%) scale(1.06);}
+  }
 
   .egg{position:absolute;inset:0;z-index:28;display:flex;align-items:center;justify-content:center;pointer-events:none;}
   .egg span{font-family:"SimSun","Noto Serif SC",serif;font-weight:900;font-size:34px;letter-spacing:6px;color:#fff;text-shadow:0 3px 0 var(--red),0 8px 24px rgba(0,0,0,.35);opacity:0;}
@@ -165,7 +186,6 @@
   resize();window.addEventListener('resize',resize);
 
   if(/debug=1/.test(location.search))document.body.classList.add('debug');
-
   var COLORS=['#c99a3f','#d96b5c','#f7ecdc','#e8c878','#b23a2e','#ffb6c6'];
   var PETAL_COLORS=['#ffc2d1','#ffd9e0','#f3e2c7','#e8c878','#f7ecdc'];
   var particles=[];
@@ -262,9 +282,24 @@
 
   /* 祝福卡 */
   var wishCard=document.getElementById('wishCard'),wishTxt=document.getElementById('wishTxt');
-  function showWish(text){
-    wishTxt.textContent=text;
-    wishCard.classList.remove('show');void wishCard.offsetWidth;wishCard.classList.add('show');
+  function showWish(text,plain){
+    wishCard.classList.remove('show');
+    if(plain){
+      /* 逐字浮现，像烟花一粒粒散成字 */
+      var frag='';
+      for(var q=0;q<text.length;q++){
+        var ch=text.charAt(q);
+        if(ch===' ')ch='&nbsp;';
+        frag+='<span style="animation-delay:'+(q*0.07)+'s">'+ch+'</span>';
+      }
+      wishTxt.innerHTML=frag;
+      wishCard.className='wish-card plain';
+    }else{
+      wishTxt.textContent=text;
+      wishCard.className='wish-card';
+    }
+    void wishCard.offsetWidth;
+    wishCard.classList.add('show');
   }
   var HERO_WISH=['暴富','躺赢','天天有羊','好运连连','心想事成','万事顺意','羊羊得意','福气满满','日日欢喜','岁岁无忧'];
   var RED_WISH=['好运爆棚','平安喜乐','钱包鼓鼓','被爱包围'];
@@ -322,7 +357,8 @@
         },k*260);
       })(k);}
       coins(c.x,c.y,8);
-      showWish('咩~'+pick(HERO_WISH)+' ✨');
+      showWish('咩~'+pick(HERO_WISH)+'✨',true);
+      stars(W*0.5,H*0.24,16);
     }else if(kind==='redpacket'){
       coins(c.x,c.y,10);
       showWish(pick(RED_WISH));
@@ -335,7 +371,7 @@
         egg.classList.remove('play');void egg.offsetWidth;egg.classList.add('play');
         stars(c.x,c.y,26);
       }else{
-        say(PEEP_LINES[(peepCount-1)%PEEP_LINES.length],c.x,c.y-6);
+        say(PEEP_LINES[(peepCount-1)%PEEP_LINES.length],W*0.60,H*0.945);
       }
     }
   }
