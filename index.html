@@ -113,13 +113,17 @@
     100%{opacity:0;transform:translate(-50%,-108%) scale(.96);}
   }
 
-  /* 红包羊抽出的福签 */
-  .lot{position:absolute;z-index:25;padding:8px 15px 8px 19px;border-radius:6px;
+  /* 红包羊抽出的福签：竖版签条 */
+  .lot{position:absolute;z-index:25;padding:10px 9px 14px;border-radius:6px;
     background:linear-gradient(180deg,#fffdf3,#f6e5bd);border:1px solid #d9b268;color:#8e2a21;
-    font-family:"SimSun","Noto Serif SC",serif;font-weight:700;font-size:15px;letter-spacing:2px;white-space:nowrap;
+    font-family:"SimSun","Noto Serif SC",serif;font-weight:700;
+    display:flex;flex-direction:column;align-items:center;
     box-shadow:0 10px 22px rgba(90,50,30,.28),0 0 0 3px rgba(255,255,255,.45) inset;
     opacity:0;pointer-events:none;transform:translate(-50%,-50%);}
-  .lot::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:3px;border-radius:3px;background:var(--red);opacity:.8;}
+  .lot::before{content:"";position:absolute;left:5px;right:5px;bottom:6px;height:3px;border-radius:3px;background:var(--red);opacity:.75;}
+  .lot .tag{font-size:10px;letter-spacing:1px;color:#b2503f;padding-bottom:5px;margin-bottom:6px;
+    border-bottom:1px solid rgba(178,80,63,.4);}
+  .lot .txt{writing-mode:vertical-rl;text-orientation:upright;font-size:18px;letter-spacing:5px;line-height:1.1;}
   .lot.show{animation:lotOut 2.4s cubic-bezier(.2,.8,.3,1) forwards;}
   @keyframes lotOut{
     0%{opacity:0;transform:translate(-50%,-30%) rotate(-9deg) scale(.5);}
@@ -401,7 +405,7 @@
     wishCard.classList.add('show');
   }
   var HERO_WISH=['暴富','躺赢','天天有羊','好运连连','心想事成','万事顺意','羊羊得意','福气满满','日日欢喜','岁岁无忧'];
-  var RED_WISH=['好运爆棚','平安喜乐','钱包鼓鼓','被爱包围'];
+  var RED_WISH=['鹏霄万里','嘉祉骈臻','瑞启祯祥','景星庆云','福履绥之','腾蛟起凤','惠风呈吉','清祺永佑','鸿途肇启','安和履泰','祥辉集庆','玉宇呈祥','禄祺并至','长风送吉','澄怀纳福'];
   var PEEP_LINES=['嘘…我藏这儿呢','别告诉别人哦','我躲了一整年啦'];
   var peepCount=0;
   function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
@@ -421,9 +425,10 @@
   /* 红包羊的福签：从红包里抽出来，飘上去 */
   var lotEl=document.getElementById('lot');
   function drawLot(x,y,text){
-    lotEl.textContent='上上签 · '+text;
-    var half=lotEl.offsetWidth/2+8;
-    x=Math.max(half,Math.min(x,W-half));
+    lotEl.innerHTML='<span class="tag">上上签</span><span class="txt">'+text+'</span>';
+    var halfW=lotEl.offsetWidth/2+8,halfH=lotEl.offsetHeight/2+8;
+    x=Math.max(halfW,Math.min(x,W-halfW));
+    y=Math.max(halfH,Math.min(y,H-halfH));
     lotEl.style.left=x+'px';
     lotEl.style.top=y+'px';
     lotEl.classList.remove('show');void lotEl.offsetWidth;lotEl.classList.add('show');
