@@ -288,9 +288,10 @@
         if(p.type==='spark'){p.vy+=0.04;p.life-=0.02;}
         else if(p.type==='coin'){p.vy+=0.14;p.rot+=p.vr;p.life-=0.014;}
         else if(p.type==='candy'){
-          p.vy+=0.16;p.rot+=p.vr;
-          if(p.y>H-16){p.y=H-16;p.vy*=-0.34;p.vx*=0.72;p.life-=0.05;}
-          else{p.life-=0.0035;}
+          p.vy+=0.11;p.rot+=p.vr;
+          p.x+=Math.sin(p.rot*0.06)*0.6;
+          if(p.y>H-16){p.y=H-16;p.vy*=-0.32;p.vx*=0.7;p.life-=0.035;}
+          else{p.life-=0.0022;}
         }
         else if(p.type==='sheep'){
           p.phase+=0.17;
@@ -326,8 +327,11 @@
         ctx.beginPath();ctx.ellipse(0,0,p.size,p.size*0.6,0,0,Math.PI*2);ctx.fill();
       }else if(p.type==='candy'){
         ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);
-        ctx.fillStyle='#ff9fb8';ctx.beginPath();ctx.arc(0,0,p.size,0,Math.PI*2);ctx.fill();
-        ctx.fillStyle='rgba(255,255,255,.9)';ctx.beginPath();ctx.ellipse(0,0,p.size*0.64,p.size*0.26,0,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.arc(0,0,p.size*1.5,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='#ff87a6';ctx.beginPath();ctx.arc(0,0,p.size,0,Math.PI*2);ctx.fill();
+        ctx.strokeStyle='rgba(168,36,72,.55)';ctx.lineWidth=1.3;ctx.stroke();
+        ctx.fillStyle='rgba(255,255,255,.95)';ctx.beginPath();ctx.ellipse(0,0,p.size*0.62,p.size*0.24,0,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='rgba(255,255,255,.9)';ctx.beginPath();ctx.arc(-p.size*0.34,-p.size*0.42,p.size*0.17,0,Math.PI*2);ctx.fill();
       }else if(p.type==='sheep'){
         drawSheep(ctx,p);
       }else if(p.type==='note'){
@@ -406,7 +410,7 @@
   }
   var HERO_WISH=['暴富','躺赢','天天有羊','好运连连','心想事成','万事顺意','羊羊得意','福气满满','日日欢喜','岁岁无忧'];
   var RED_WISH=['鹏霄万里','嘉祉骈臻','瑞启祯祥','景星庆云','福履绥之','腾蛟起凤','惠风呈吉','清祺永佑','鸿途肇启','安和履泰','祥辉集庆','玉宇呈祥','禄祺并至','长风送吉','澄怀纳福'];
-  var PEEP_LINES=['嘘…我藏这儿呢','别告诉别人哦','我躲了一整年啦'];
+  var PEEP_LINES=['嘘…我藏这儿呢','别告诉别人哦','我躲了一整年啦','给你讲个笑话：我们羊为什么不适合玩躲猫猫？','因为一紧张，就“咩”一声……比如现在。'];
   var peepCount=0;
   function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
 
@@ -581,13 +585,14 @@
   function candyFall(x,y,n){
     for(var i=0;i<n;i++){
       add({type:'candy',x:x+(Math.random()-.5)*16,y:y,vx:(Math.random()-.5)*1.8,vy:Math.random()*-1.6-0.4,
-        life:1,size:5+Math.random()*3,rot:Math.random()*360,vr:(Math.random()-.5)*9});
+        life:1,size:9+Math.random()*4,rot:Math.random()*360,vr:(Math.random()-.5)*7});
     }
+    stars(x,y,3);
   }
   function candyRain(){
     for(var i=0;i<28;i++){
       add({type:'candy',x:Math.random()*W,y:-20-Math.random()*140,vx:(Math.random()-.5)*1.3,
-        vy:1.2+Math.random()*1.6,life:1,size:4+Math.random()*3.4,rot:Math.random()*360,vr:(Math.random()-.5)*8});
+        vy:1.0+Math.random()*1.4,life:1,size:7+Math.random()*3.6,rot:Math.random()*360,vr:(Math.random()-.5)*7});
     }
   }
   function ting(){
@@ -672,15 +677,15 @@
       coins(c.x,c.y-16,6);
       drawLot(c.x-4,c.y-38,pick(RED_WISH));
     }else if(kind==='peep'){
-      /* 最下面的躲猫猫羊：连点逗它说话，第三次才肯露头 */
+      /* 最下面的躲猫猫羊：前三句照旧，第四五句讲笑话，第六次才咩一声露头 */
       peepCount++;
       stars(c.x,c.y,10);
-      if(peepCount%3===0){
+      if(peepCount%6===0){
         if(!eggPlayed){eggPlayed=true;var mp=meeh.play();if(mp&&mp.catch)mp.catch(function(){});}
         egg.classList.remove('play');void egg.offsetWidth;egg.classList.add('play');
         stars(c.x,c.y,26);
       }else{
-        say(PEEP_LINES[(peepCount-1)%PEEP_LINES.length],W*0.60,H*0.875);
+        say(PEEP_LINES[(peepCount-1)%6],W*0.60,H*0.875);
       }
     }
   }
