@@ -185,14 +185,26 @@
   .cover .to{font-family:"SimSun",serif;font-size:14px;letter-spacing:6px;color:#fbeed9;opacity:.85;}
   .cover .open{border:1.5px solid var(--gold-soft);background:transparent;color:var(--gold-soft);cursor:pointer;font-size:14px;letter-spacing:4px;padding:13px 34px;border-radius:30px;font-family:inherit;z-index:2;}
   .cover .tip{font-size:12px;color:#fbeed9;opacity:.6;letter-spacing:2px;}
-  /* 夜间模式遮罩 */
-  .nightveil{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .7s ease;
-    background:radial-gradient(circle at 50% 42%,rgba(10,16,44,.16),rgba(5,9,26,.66));}
-  body.night .nightveil{opacity:1;}
-  body.night .title-wrap h1{color:#ffd9a0;text-shadow:0 0 18px rgba(255,190,110,.55);}
-  /* 摇一摇 */
-  @keyframes shakeAll{0%,100%{transform:translate(0,0)}15%{transform:translate(-5px,2px) rotate(-.5deg)}35%{transform:translate(5px,-2px) rotate(.5deg)}55%{transform:translate(-4px,1px)}75%{transform:translate(4px,-1px)}}
-  .stage.shake{animation:shakeAll .6s ease-in-out 1;}
+  /* 福签收藏 + 横批 */
+  .lot.show{pointer-events:auto;cursor:pointer;}
+  .stuck{position:absolute;z-index:24;width:54px;padding:6px 4px 9px;border-radius:4px;
+    background:linear-gradient(180deg,#fffdf3,#f6e5bd);border:1px solid #d9b268;color:#8e2a21;
+    display:flex;flex-direction:column;align-items:center;
+    box-shadow:0 6px 14px rgba(90,50,30,.28),0 0 0 2px rgba(255,255,255,.4) inset;
+    animation:stickIn .45s cubic-bezier(.2,.9,.3,1);}
+  .stuck::before{content:"";position:absolute;left:4px;right:4px;bottom:5px;height:3px;border-radius:3px;background:var(--red);opacity:.7;}
+  .stuck .tag{font-size:7px;color:#b2503f;margin-bottom:4px;padding-bottom:3px;border-bottom:1px solid rgba(178,80,63,.4);}
+  .stuck .txt{writing-mode:vertical-rl;text-orientation:upright;font-size:11px;letter-spacing:1px;line-height:1.45;}
+  @keyframes stickIn{0%{transform:scale(.4) rotate(-14deg);opacity:0}60%{transform:scale(1.08) rotate(-3deg);opacity:1}100%{transform:scale(1) rotate(-3deg)}}
+  .couplet{position:absolute;left:50%;top:5.5%;z-index:26;padding:7px 20px;border-radius:6px;
+    background:linear-gradient(180deg,#c62f26,#9c2a22);color:#fbeed9;
+    font-family:"SimSun","Noto Serif SC",serif;font-size:15px;letter-spacing:5px;white-space:nowrap;
+    box-shadow:0 10px 24px rgba(90,30,20,.35),0 0 0 2px rgba(232,200,120,.6) inset;
+    opacity:0;transform:translate(-50%,-26px);transition:.55s cubic-bezier(.2,.9,.3,1);pointer-events:none;}
+  .couplet.show{opacity:1;transform:translate(-50%,0);}
+  /* 标题炸字 */
+  .title-wrap h1.boom{animation:titleBoom 1.25s ease forwards;}
+  @keyframes titleBoom{0%{opacity:1;transform:scale(1)}22%{opacity:1;transform:scale(1.14)}40%{opacity:.18;transform:scale(1.5)}100%{opacity:0;transform:scale(1.6)}}
   /* 福字剪纸 */
   .fucut{position:absolute;z-index:27;width:76px;height:76px;display:flex;align-items:center;justify-content:center;
     border-radius:8px;background:linear-gradient(160deg,#dc4632,#b02418);color:#f8e7c2;
@@ -215,7 +227,6 @@
   <div class="stage">
     <img class="tamb" id="tambImg" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/I2aubWklFoLB3Bx4qG5caQs2nfg" alt="铃鼓">
     <img class="group" id="groupImg" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GwPTbtliIolxLPxivH4cn6Vhnvh" alt="一群拜年的小羊">
-    <div class="nightveil" id="nightveil"></div>
 
     <div class="title-wrap">
       <h1>新年快乐</h1>
@@ -248,6 +259,7 @@
     <div class="bubble" id="bubble"></div>
     <div class="lot" id="lot"></div>
     <div class="fucut" id="fucut">福</div>
+    <div class="couplet" id="couplet">岁岁平安 · 万事顺遂</div>
     <div class="hint">点一点小羊，有惊喜哦</div>
   </div>
 
@@ -281,9 +293,11 @@
     var petals=0;
     for(var q=0;q<particles.length;q++){if(particles[q].type==='petal')petals++;}
     if(petals>=16)return;
-    add({type:'petal',x:Math.random()*W,y:-10,vy:0.6+Math.random()*0.7,
-      size:4+Math.random()*4,color:PETAL_COLORS[Math.floor(Math.random()*PETAL_COLORS.length)],
-      rot:Math.random()*360,vr:(Math.random()-.5)*4,sway:Math.random()*Math.PI*2,life:1});
+    var snow=(typeof season!=='undefined'&&season==='snow');
+    add({type:'petal',x:Math.random()*W,y:-10,vy:snow?0.45+Math.random()*0.5:0.6+Math.random()*0.7,
+      size:snow?2.2+Math.random()*2.6:4+Math.random()*4,
+      color:snow?'#ffffff':PETAL_COLORS[Math.floor(Math.random()*PETAL_COLORS.length)],
+      rot:Math.random()*360,vr:(Math.random()-.5)*(snow?1.6:4),sway:Math.random()*Math.PI*2,life:1});
   }
   function confetti(x,y,n){
     for(var i=0;i<n;i++){
@@ -461,6 +475,7 @@
     y=Math.max(halfH,Math.min(y,H-halfH));
     lotEl.style.left=x+'px';
     lotEl.style.top=y+'px';
+    lotAt=Date.now();
     lotEl.classList.remove('show');void lotEl.offsetWidth;lotEl.classList.add('show');
   }
 
@@ -745,7 +760,7 @@
   scene.addEventListener('click',function(e){
     var t=e.target;
     if(!t||!t.closest)return;
-    if(t.closest('.hot')||t.closest('button')||t.closest('.cover'))return;
+    if(t.closest('.hot')||t.closest('button')||t.closest('.cover')||t.closest('.lot')||t.closest('.stuck')||t.closest('h1'))return;
     blankTaps++;
     if(blankTimer)clearTimeout(blankTimer);
     blankTimer=setTimeout(function(){blankTaps=0;},1600);
@@ -758,40 +773,70 @@
     ting();
   }
 
-  /* ② 双击：夜色模式开关 */
-  scene.addEventListener('dblclick',function(e){
-    var t=e.target;
-    if(t&&t.closest&&t.closest('button'))return;
-    document.body.classList.toggle('night');
-    blankTaps=0;
+  /* ② 福签收藏：签条飘出时轻点它，"啪"地贴到左下，攒 3 张出横批 */
+  var stuck=0,lotAt=0;
+  lotEl.addEventListener('click',function(){
+    if(!lotEl.classList.contains('show'))return;
+    if(Date.now()-lotAt>2600)return;
+    lotEl.classList.remove('show');
+    var tEl=lotEl.querySelector('.txt');
+    addStuck(tEl?tEl.innerHTML:'');
   });
-
-  /* ③ 摇一摇：整群羊抖三下，掉金币 */
-  var lastShake=0,lastAcc={x:0,y:0,z:0};
-  function onMotion(ev){
-    var a=ev.accelerationIncludingGravity;if(!a)return;
-    var d=Math.abs((a.x||0)-lastAcc.x)+Math.abs((a.y||0)-lastAcc.y)+Math.abs((a.z||0)-lastAcc.z);
-    lastAcc={x:a.x||0,y:a.y||0,z:a.z||0};
-    var now=Date.now();
-    if(d>26&&now-lastShake>1500){lastShake=now;shakeAll();}
-  }
-  function shakeAll(){
-    inner.classList.remove('shake');void inner.offsetWidth;inner.classList.add('shake');
-    var hs=document.querySelectorAll('.hot');
-    for(var i=0;i<hs.length;i++){var c=center(hs[i]);coins(c.x,c.y-8,4);}
+  function addStuck(txt){
+    if(stuck>=3)return;
+    var d=document.createElement('div');
+    d.className='stuck';
+    d.innerHTML='<span class="tag">上上签</span><span class="txt">'+txt+'</span>';
+    d.style.left=(10+stuck*62)+'px';
+    d.style.top=(H*0.40)+'px';
+    d.style.transform='rotate('+(-4+stuck*4)+'deg)';
+    inner.appendChild(d);
+    stuck++;
     pop();
+    if(stuck>=3){
+      setTimeout(function(){
+        var c=document.getElementById('couplet');
+        if(c)c.classList.add('show');
+        stars(W*0.5,H*0.09,18);
+      },320);
+    }
   }
-  function bindMotion(){
-    try{
-      if(typeof DeviceMotionEvent!=='undefined'&&typeof DeviceMotionEvent.requestPermission==='function'){
-        DeviceMotionEvent.requestPermission().then(function(s){
-          if(s==='granted')window.addEventListener('devicemotion',onMotion);
-        }).catch(function(){});
-      }else{
-        window.addEventListener('devicemotion',onMotion);
-      }
-    }catch(e){}
+
+  /* ③ 连点标题 3 下：字炸成烟花再聚回 */
+  var titleTaps=0,titleTimer=null;
+  var h1El=document.querySelector('.title-wrap h1');
+  function boomTitle(){
+    if(!h1El)return;
+    var txt=h1El.textContent.replace(/\s/g,''),tx=txt.length||4;
+    h1El.classList.remove('boom');void h1El.offsetWidth;h1El.classList.add('boom');
+    var r=h1El.getBoundingClientRect(),cr=stage.getBoundingClientRect();
+    var x0=r.left-cr.left,y0=r.top-cr.top;
+    for(var i=0;i<tx;i++){
+      (function(k){
+        setTimeout(function(){firework(x0+r.width*(k+0.5)/tx,y0+r.height*0.5);},k*110);
+      })(i);
+    }
+    setTimeout(function(){h1El.classList.remove('boom');},1300);
   }
+  if(h1El){
+    h1El.style.cursor='pointer';
+    h1El.addEventListener('click',function(){
+      titleTaps++;
+      if(titleTimer)clearTimeout(titleTimer);
+      titleTimer=setTimeout(function(){titleTaps=0;},2200);
+      if(titleTaps>=3){titleTaps=0;boomTitle();}
+    });
+  }
+
+  /* ④ 节气皮肤：冬至→元宵下雪（?skin=snow 或 ?skin=petal 可强制） */
+  var season=(function(){
+    var mm=/skin=(\w+)/.exec(location.search);
+    if(mm)return mm[1];
+    var d=new Date(),m=d.getMonth()+1,day=d.getDate();
+    if((m===12&&day>=21)||m===1||(m===2&&day<=15))return 'snow';
+    return 'petal';
+  })();
+  if(season==='snow')document.body.classList.add('snow');
 
   /* 开场 */
   var opened=false;
@@ -800,10 +845,10 @@
     document.getElementById('cover').classList.add('hide');
     toggleMusic(true);
     setInterval(spawnPetal,350);
-    bindMotion();
     /* ④ 零点彩蛋：23:50–00:10 打开，标题改「新年好！」并整屏烟花 */
     var d=new Date(),h=d.getHours(),mi=d.getMinutes();
-    if((h===23&&mi>=50)||(h===0&&mi<10)){
+    var forceEgg=/egg=midnight/.test(location.search);
+    if(forceEgg||(h===23&&mi>=50)||(h===0&&mi<10)){
       var t1=document.querySelector('.title-wrap h1');
       if(t1)t1.textContent='新年好！';
       for(var bi=0;bi<8;bi++){
