@@ -26,6 +26,16 @@
   /* 整群底图：完整层叠铺满 */
   .group{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;display:block;}
 
+  /* 右上小羊手里的铃鼓 */
+  .tamb{position:absolute;left:66.5%;top:46.5%;width:17%;transform:translate(-50%,-50%) rotate(-14deg);
+    z-index:9;pointer-events:none;filter:drop-shadow(0 5px 9px rgba(90,50,30,.28));}
+  .tamb.hit{animation:tambHit .5s ease;}
+  @keyframes tambHit{
+    0%,100%{transform:translate(-50%,-50%) rotate(-14deg) scale(1);}
+    22%{transform:translate(-52%,-53%) rotate(-26deg) scale(1.07);}
+    58%{transform:translate(-48%,-47%) rotate(-4deg) scale(1.05);}
+  }
+
   .title-wrap{position:absolute;top:5%;left:0;right:0;text-align:center;z-index:6;pointer-events:none;}
   .title-wrap h1{font-family:"SimSun","Noto Serif SC",serif;font-weight:900;font-size:34px;letter-spacing:9px;color:var(--red);text-shadow:0 1px 0 rgba(255,255,255,.6);}
   .title-wrap .line{margin:8px auto 0;width:54px;height:1.5px;background:var(--gold);position:relative;}
@@ -176,6 +186,7 @@
 <div class="scene" id="stage">
 
   <div class="stage">
+    <img class="tamb" id="tambImg" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/I2aubWklFoLB3Bx4qG5caQs2nfg" alt="铃鼓">
     <img class="group" id="groupImg" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GwPTbtliIolxLPxivH4cn6Vhnvh" alt="一群拜年的小羊">
 
     <div class="title-wrap">
@@ -205,7 +216,7 @@
     <div class="blush" id="blushL"></div>
     <div class="blush" id="blushR"></div>
 
-    <div class="egg" id="egg"><span>咩～找到我啦</span></div>
+    <div class="egg" id="egg"><span>咩～新年快乐</span></div>
     <div class="bubble" id="bubble"></div>
     <div class="lot" id="lot"></div>
     <div class="hint">点一点小羊，有惊喜哦</div>
@@ -277,6 +288,14 @@
           if(p.y>H-16){p.y=H-16;p.vy*=-0.34;p.vx*=0.72;p.life-=0.05;}
           else{p.life-=0.0035;}
         }
+        else if(p.type==='sheep'){
+          p.phase+=0.17;
+          if(p.x>W+56){p.life=0;}else{p.life=1;}
+          if(Math.random()<0.02){add({type:'note',x:p.x+8,y:p.y-18,vx:(Math.random()-.5)*0.5,vy:-0.85-Math.random()*0.5,life:1,size:11+Math.random()*5,ch:Math.random()<0.5?'♪':'♫',color:'#c99a3f'});}
+        }
+        else if(p.type==='note'){
+          p.life-=0.009;
+        }
         else{p.vy+=0.12;p.rot+=p.vr;p.life-=0.013;}
       }
       if(p.life<=0){particles.splice(i,1);continue;}
@@ -294,6 +313,13 @@
         ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);
         ctx.fillStyle='#ff9fb8';ctx.beginPath();ctx.arc(0,0,p.size,0,Math.PI*2);ctx.fill();
         ctx.fillStyle='rgba(255,255,255,.9)';ctx.beginPath();ctx.ellipse(0,0,p.size*0.64,p.size*0.26,0,0,Math.PI*2);ctx.fill();
+      }else if(p.type==='sheep'){
+        drawSheep(ctx,p);
+      }else if(p.type==='note'){
+        ctx.fillStyle=p.color;
+        ctx.font='bold '+p.size+'px "PingFang SC",serif';
+        ctx.textAlign='center';
+        ctx.fillText(p.ch,p.x,p.y);
       }else{
         ctx.fillStyle=p.color;ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);
         ctx.fillRect(-p.size/2,-p.size/3,p.size,p.size*2/3);
@@ -365,7 +391,7 @@
   }
   var HERO_WISH=['暴富','躺赢','天天有羊','好运连连','心想事成','万事顺意','羊羊得意','福气满满','日日欢喜','岁岁无忧'];
   var RED_WISH=['好运爆棚','平安喜乐','钱包鼓鼓','被爱包围'];
-  var PEEP_LINES=['嘘…我藏这儿呢','别告诉别人哦','再点两下试试？','我躲了一整年啦'];
+  var PEEP_LINES=['嘘…我藏这儿呢','别告诉别人哦','我躲了一整年啦'];
   var peepCount=0;
   function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
 
@@ -390,6 +416,93 @@
     lotEl.style.left=x+'px';
     lotEl.style.top=y+'px';
     lotEl.classList.remove('show');void lotEl.offsetWidth;lotEl.classList.add('show');
+  }
+
+  /* ---------- 右上小羊：铃鼓 + 两只乐器羊的组合技 ---------- */
+  function tamb(){
+    try{
+      var a=audio();if(!a)return;var t=a.currentTime;
+      var sr=a.sampleRate,dur=0.24;
+      var buf=a.createBuffer(1,Math.floor(sr*dur),sr);
+      var d=buf.getChannelData(0);
+      for(var i=0;i<d.length;i++){var k=1-i/d.length;d[i]=(Math.random()*2-1)*Math.pow(k,5);}
+      var src=a.createBufferSource();src.buffer=buf;
+      var hp=a.createBiquadFilter();hp.type='highpass';hp.frequency.value=2400;
+      var g=a.createGain();g.gain.setValueAtTime(0.5,t);g.gain.exponentialRampToValueAtTime(0.001,t+dur);
+      src.connect(hp);hp.connect(g);g.connect(a.destination);src.start(t);
+      var o=a.createOscillator(),og=a.createGain();
+      o.type='triangle';o.frequency.setValueAtTime(2300,t);o.frequency.exponentialRampToValueAtTime(3100,t+0.08);
+      og.gain.setValueAtTime(0.07,t);og.gain.exponentialRampToValueAtTime(0.001,t+0.2);
+      o.connect(og);og.connect(a.destination);o.start(t);o.stop(t+0.22);
+    }catch(e){}
+  }
+  function tune(notes){
+    try{
+      var a=audio();if(!a)return;var t=a.currentTime;
+      for(var i=0;i<notes.length;i++){
+        var o=a.createOscillator(),g=a.createGain();
+        o.type='triangle';o.frequency.value=notes[i][1];
+        g.gain.setValueAtTime(0,t+notes[i][0]);
+        g.gain.linearRampToValueAtTime(0.13,t+notes[i][0]+0.02);
+        g.gain.exponentialRampToValueAtTime(0.001,t+notes[i][0]+0.22);
+        o.connect(g);g.connect(a.destination);o.start(t+notes[i][0]);o.stop(t+notes[i][0]+0.25);
+      }
+    }catch(e){}
+  }
+  /* 画一只小小的行进羊乐手 */
+  function drawSheep(g,p){
+    var x=p.x,y=p.y+Math.sin(p.phase)*1.8;
+    var sc=p.scale||1;
+    g.save();g.translate(x,y);g.scale(sc,sc);
+    g.fillStyle='rgba(120,80,50,.14)';
+    g.beginPath();g.ellipse(0,13,13,3.5,0,0,Math.PI*2);g.fill();
+    /* 腿 */
+    g.strokeStyle='#8d6a4f';g.lineWidth=2;g.lineCap='round';
+    var sw=Math.sin(p.phase*2)*2.2;
+    g.beginPath();g.moveTo(-5,7);g.lineTo(-5+sw,13);g.moveTo(5,7);g.lineTo(5-sw,13);g.stroke();
+    /* 身体羊毛 */
+    g.fillStyle='#fffdf6';
+    g.beginPath();g.ellipse(0,0,11,8,0,0,Math.PI*2);g.fill();
+    g.beginPath();g.arc(-6,-3,5,0,Math.PI*2);g.arc(0,-5,5.4,0,Math.PI*2);g.arc(6,-2,4.6,0,Math.PI*2);g.fill();
+    /* 头 */
+    g.beginPath();g.arc(9,-6,6.2,0,Math.PI*2);g.fill();
+    g.fillStyle='#f6ded0';
+    g.beginPath();g.ellipse(13,-8,3.2,2.4,-0.5,0,Math.PI*2);g.fill();
+    /* 眼睛腮红 */
+    g.fillStyle='#4a3226';g.beginPath();g.arc(9.4,-7.4,1.15,0,Math.PI*2);g.arc(12.2,-6.2,1.05,0,Math.PI*2);g.fill();
+    g.fillStyle='rgba(255,140,150,.75)';g.beginPath();g.arc(11.6,-3.6,1.9,0,Math.PI*2);g.fill();
+    /* 乐器 */
+    if(p.inst==='horn'){
+      g.fillStyle='#d9a53f';
+      g.beginPath();g.moveTo(12,-8);g.lineTo(21,-11);g.lineTo(20,-4);g.closePath();g.fill();
+      g.fillStyle='#f0c96a';g.beginPath();g.arc(20.6,-7.6,2.4,0,Math.PI*2);g.fill();
+    }else{
+      g.fillStyle='#c0392b';g.beginPath();g.arc(13,-1,4.4,0,Math.PI*2);g.fill();
+      g.fillStyle='#f5e3bc';g.beginPath();g.arc(13,-1,3,0,Math.PI*2);g.fill();
+      g.fillStyle='#e8c878';
+      g.beginPath();g.arc(13,-5.2,0.9,0,Math.PI*2);g.arc(17,-1,0.9,0,Math.PI*2);g.arc(13,3.2,0.9,0,Math.PI*2);g.arc(9.2,-1,0.9,0,Math.PI*2);g.fill();
+    }
+    g.restore();
+  }
+  var lastTrumpet=0,lastTamb=0,comboGuard=0;
+  function spawnBand(){
+    for(var i=0;i<9;i++){
+      add({type:'sheep',x:-46-i*70,y:H*0.875+(i%2)*8,vx:1.2,phase:i*0.8,
+        inst:i%2===0?'horn':'tamb',scale:1.7,size:1,life:1});
+    }
+  }
+  function combo(){
+    say('羊羊乐队 · 出发！',W*0.5,H*0.66);
+    tune([[0,523],[0.16,587],[0.32,659],[0.48,784],[0.72,659],[0.9,784]]);
+    spawnBand();
+    stars(W*0.3,H*0.5,10);stars(W*0.7,H*0.5,10);
+  }
+  function comboTry(){
+    var now=Date.now();
+    if(now-lastTrumpet<3200&&now-lastTamb<3200&&now>comboGuard){
+      comboGuard=now+7000;
+      combo();
+    }
   }
 
   function stars(x,y,n){    for(var i=0;i<n;i++){
@@ -486,8 +599,17 @@
       horn();
       el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');
       confetti(c.x,c.y-10,12);
+      lastTrumpet=Date.now();
+      comboTry();
+      if(Date.now()-lastTamb>3200)say('再点右上那只，一起试试？',W*0.78,H*0.42);
     }else if(kind==='confetti'){
+      tamb();
+      var ti=document.getElementById('tambImg');
+      if(ti){ti.classList.remove('hit');void ti.offsetWidth;ti.classList.add('hit');}
       confetti(c.x,c.y,26);
+      lastTamb=Date.now();
+      comboTry();
+      if(Date.now()-lastTrumpet>3200)say('再点左上那只喇叭？',W*0.24,H*0.42);
     }else if(kind==='candy'){
       candyTap(el);
     }else if(kind==='hero'){
