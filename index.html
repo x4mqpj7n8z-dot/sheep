@@ -182,9 +182,74 @@
   .cover .seal{width:92px;height:92px;border:2.5px solid var(--gold-soft);border-radius:24px;display:flex;align-items:center;justify-content:center;
     font-family:"SimSun",serif;font-size:42px;font-weight:900;color:var(--gold-soft);transform:rotate(-6deg);background:rgba(0,0,0,.08);}
   .cover h2{font-family:"SimSun",serif;font-weight:700;font-size:25px;letter-spacing:8px;color:#fbeed9;}
+  .cover .occ{font-family:"SimSun","Noto Serif SC",serif;font-size:12.5px;letter-spacing:5px;color:#ffe6bd;
+    opacity:.95;padding:5px 14px;border:1px solid rgba(232,200,120,.45);border-radius:20px;background:rgba(60,16,12,.28);
+    text-shadow:0 1px 6px rgba(40,10,6,.5);}
+  .cover h2,.cover .to,.cover .seal{text-shadow:0 2px 12px rgba(40,10,6,.55);}
   .cover .to{font-family:"SimSun",serif;font-size:14px;letter-spacing:6px;color:#fbeed9;opacity:.85;}
   .cover .open{border:1.5px solid var(--gold-soft);background:transparent;color:var(--gold-soft);cursor:pointer;font-size:14px;letter-spacing:4px;padding:13px 34px;border-radius:30px;font-family:inherit;z-index:2;}
   .cover .tip{font-size:12px;color:#fbeed9;opacity:.6;letter-spacing:2px;}
+  /* 今日小事 */
+  .daily{position:absolute;top:16px;right:62px;z-index:29;width:38px;height:38px;border-radius:50%;
+    border:1.5px solid rgba(201,154,63,.75);background:rgba(255,250,238,.88);color:#a5342a;
+    font-family:"SimSun","Noto Serif SC",serif;font-size:11.5px;letter-spacing:1px;cursor:pointer;
+    box-shadow:0 4px 12px rgba(90,50,30,.2);display:flex;align-items:center;justify-content:center;padding:0;}
+  .daily.allbtn{right:110px;width:auto;padding:0 12px;letter-spacing:1px;font-size:11.5px;}
+  /* 日常页：节日 / 节气 / 每天一张 */
+  .daypage{position:fixed;inset:0;z-index:45;display:none;flex-direction:column;align-items:center;
+    justify-content:center;gap:12px;padding:58px 22px 34px;
+    background:radial-gradient(ellipse at 50% 0%,#fff8e9 0%,#f8e8cd 52%,#efd7b2 100%);}
+  .daypage.on{display:flex;}
+  .daypage .toCard{position:absolute;top:14px;right:14px;padding:7px 15px;border-radius:20px;
+    border:1.5px solid rgba(201,154,63,.8);background:rgba(255,250,238,.92);color:#a5342a;
+    font-family:"SimSun","Noto Serif SC",serif;font-size:12px;letter-spacing:2px;cursor:pointer;
+    box-shadow:0 3px 10px rgba(90,50,30,.16);}
+  .daypage .dpCard{width:100%;max-width:326px;background:#fffaf0;border-radius:14px;overflow:hidden;
+    box-shadow:0 18px 40px rgba(90,50,30,.28);border:1px solid rgba(201,154,63,.5);
+    animation:dcIn .4s cubic-bezier(.2,.9,.3,1);}
+  @keyframes dcIn{0%{transform:translateY(18px) scale(.95);opacity:0}100%{transform:none;opacity:1}}
+  .daypage .dpCard img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#f3e6d2;}
+  .daypage .dpCap{padding:12px 16px 15px;font-family:"SimSun","Noto Serif SC",serif;color:#5a3a24;}
+  .daypage .dpCap b{display:block;font-size:11px;color:#b2503f;font-weight:400;letter-spacing:2px;margin-bottom:7px;}
+  .daypage .dpCap p{margin:0;font-size:13.5px;line-height:1.8;letter-spacing:.6px;}
+  .daypage .dpDate{font-family:"SimSun","Noto Serif SC",serif;font-size:11.5px;color:#9a7a58;letter-spacing:3px;}
+  .daypage .toAll{left:14px;right:auto;}
+  /* 图集入口：默认隐藏，仅带参数时出现（?entry=1 / ?all=1 / ?gal=N） */
+  .entry{display:none !important;}
+  body.entry-on .entry{display:flex !important;}
+  body.entry-on .coverAll.entry{display:block !important;}
+  /* 全部图集 */
+  .gal{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;
+    background:radial-gradient(ellipse at 50% 0%,#fff8e9 0%,#f8e8cd 55%,#efd7b2 100%);}
+  .gal.on{display:flex;}
+  .galBar{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;
+    font-family:"SimSun","Noto Serif SC",serif;color:#8a4a34;letter-spacing:2px;font-size:13px;
+    border-bottom:1px solid rgba(201,154,63,.35);background:rgba(255,250,238,.75);}
+  .galBar b{color:#b2503f;font-weight:400;}
+  .galX{border:1.5px solid rgba(201,154,63,.8);background:rgba(255,250,238,.92);color:#a5342a;
+    font-family:inherit;font-size:12px;letter-spacing:2px;padding:6px 14px;border-radius:20px;cursor:pointer;}
+  .galGrid{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:grid;
+    grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 8px 26px;}
+  .gi{padding:0 0 125% 0;border:0;background:#efe0c8;border-radius:8px;overflow:hidden;position:relative;
+    display:block;width:100%;height:0;cursor:pointer;line-height:0;}
+  .gi img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block;}
+  .gi span{position:absolute;left:4px;top:4px;font-size:10px;font-family:sans-serif;color:#fff;
+    background:rgba(120,60,40,.42);padding:1px 5px;border-radius:8px;line-height:1.5;}
+  .galView{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;
+    justify-content:center;background:rgba(44,26,18,.93);z-index:61;padding:20px;}
+  .galView.on{display:flex;}
+  .galView img{max-width:88vw;max-height:64vh;border-radius:10px;box-shadow:0 16px 40px rgba(0,0,0,.5);}
+  .gvCap{max-width:88vw;color:#f7e9d6;font-family:"SimSun","Noto Serif SC",serif;text-align:center;margin-top:12px;}
+  .gvCap b{font-size:11px;letter-spacing:2px;color:#f0c98a;font-weight:400;}
+  .gvCap p{margin:7px 0 5px;font-size:13.5px;line-height:1.8;letter-spacing:.5px;}
+  .gvCap span{font-size:11px;opacity:.55;letter-spacing:2px;}
+  .gvPrev,.gvNext{position:absolute;top:46%;width:40px;height:40px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.38);background:rgba(255,255,255,.12);color:#fff;
+    font-size:22px;line-height:1;cursor:pointer;font-family:sans-serif;}
+  .gvPrev{left:10px;}.gvNext{right:10px;}
+  .coverAll{position:absolute;top:15px;right:15px;z-index:3;padding:6px 14px;border-radius:20px;
+    border:1.5px solid rgba(201,154,63,.85);background:rgba(255,247,232,.16);color:#f3e0b8;
+    font-family:"SimSun","Noto Serif SC",serif;font-size:11.5px;letter-spacing:2px;cursor:pointer;}
   /* 季节氛围遮罩（冬至偏冷、其余通透） */
   .veil{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 1.2s ease;}
   body.season-winter .veil{opacity:1;background:
@@ -253,7 +318,9 @@
       <p class="to">致 如意</p>
     </div>
 
-    <button class="music" id="musicBtn" title="音乐">🔇</button>
+    <button class="daily" id="dailyBtn" title="今日小事">今日</button>
+    <button class="daily allbtn entry" id="stageAll" title="全部">全部</button>
+  <button class="music" id="musicBtn" title="音乐">🔇</button>
 
     <!-- 透明热区：叠在整群图上，点哪只羊触发对应彩蛋 -->
     <div class="hot h-trumpet" data-kind="trumpet"></div>
@@ -285,8 +352,31 @@
     <div class="hint">点一点小羊，有惊喜哦</div>
   </div>
 
+  <div class="daypage" id="dayPage">
+    <button class="toCard toAll entry" id="toAll">全 部</button>
+    <button class="toCard" id="toCard">贺 卡</button>
+    <div class="dpCard">
+      <img id="dpImg" alt="今日">
+      <div class="dpCap"><b id="dpName"></b><p id="dpTxt"></p></div>
+    </div>
+    <div class="dpDate" id="dpDate"></div>
+  </div>
+
+  <div class="gal" id="gal">
+    <div class="galBar"><span>全 部 · 共 <b id="galN">0</b> 天</span><button class="galX" id="galX">关 闭</button></div>
+    <div class="galGrid" id="galGrid"></div>
+    <div class="galView" id="galView">
+      <img id="gvImg" alt="">
+      <div class="gvCap"><b id="gvWho"></b><p id="gvTxt"></p><span id="gvIdx"></span></div>
+      <button class="gvPrev" id="gvPrev">‹</button>
+      <button class="gvNext" id="gvNext">›</button>
+    </div>
+  </div>
+
   <div class="cover" id="cover">
+    <button class="coverAll entry" id="coverAll">看 全 部</button>
     <div class="seal">福</div>
+    <div class="occ" id="coverOcc"></div>
     <h2>羊羊拜年</h2>
     <div class="to">致 如意</div>
     <button class="open" id="openBtn">轻 触 开 启</button>
@@ -1009,6 +1099,373 @@
       setTimeout(function(){for(var j=0;j<6;j++)coinRain();},2200);
     });
   }
+  /* ============ 日历：二十四节气 + 节日 + 每天一张日常图 ============ */
+  /* 节气用寿星公式推算（21 世纪通用，个别年份可能差一天） */
+  var TERMS=[
+    ['xiaohan','小寒',1,5.4055],['dahan','大寒',1,20.12],['lichun','立春',2,3.87],['yushui','雨水',2,18.73],
+    ['jingzhe','惊蛰',3,5.63],['chunfen','春分',3,20.646],['qingming','清明',4,4.81],['guyu','谷雨',4,20.1],
+    ['lixia','立夏',5,5.52],['xiaoman','小满',5,21.04],['mangzhong','芒种',6,5.678],['xiazhi','夏至',6,21.37],
+    ['xiaoshu','小暑',7,7.108],['dashu','大暑',7,22.83],['liqiu','立秋',8,7.5],['chushu','处暑',8,23.13],
+    ['bailu','白露',9,7.646],['qiufen','秋分',9,23.042],['hanlu','寒露',10,8.318],['shuangjiang','霜降',10,23.438],
+    ['lidong','立冬',11,7.438],['xiaoxue','小雪',11,22.36],['daxue','大雪',12,7.18],['dongzhi','冬至',12,21.94]
+  ];
+  function termDay(y,c){var Y=y%100;return Math.floor(Y*0.2422+c)-Math.floor((Y-1)/4);}
+
+  /* 每一天的图与话 */
+  var CAL={
+    xiaohan:{img:'https://aka.doubaocdn.com/s/Tt8t4Uzlpi',text:'冷到最冷，就快过年了。'},
+    dahan:{img:'https://aka.doubaocdn.com/s/OJxMSKux6e',text:'一年最冷的日子，离年最近。'},
+    lichun:{img:'https://aka.doubaocdn.com/s/tIiUFiPSHz',text:'冰还没化完，枝头先绿了。'},
+    yushui:{img:'https://aka.doubaocdn.com/s/aaJYcx6Nhd',text:'雨落在伞上，像有人轻轻敲门。'},
+    jingzhe:{img:'https://aka.doubaocdn.com/s/qIRgscyfaq',text:'一声雷，把春天叫醒了。'},
+    chunfen:{img:'https://aka.doubaocdn.com/s/60BVGqdOv6',text:'白天和黑夜，今天刚好平分。'},
+    qingming:{img:'https://aka.doubaocdn.com/s/X09kY38Q4R',text:'把想说的话，说给风听。'},
+    guyu:{img:'https://aka.doubaocdn.com/s/PVxfvatRTB',text:'雨一场，绿一层。'},
+    lixia:{img:'https://aka.doubaocdn.com/s/zwm3VDwGog',text:'夏天是忽然一下热起来的。'},
+    xiaoman:{img:'https://aka.doubaocdn.com/s/9vDwFN3qPY',text:'不用太满，刚好就好。'},
+    mangzhong:{img:'https://aka.doubaocdn.com/s/6wHcVxajvI',text:'忙着长，也忙着收。'},
+    xiazhi:{img:'https://aka.doubaocdn.com/s/ipfNMX7axy',text:'白天最长的一天，适合慢慢过。'},
+    xiaoshu:{img:'https://aka.doubaocdn.com/s/ADxs2QRwoY',text:'蝉一叫，夏天就正式了。'},
+    dashu:{img:'https://aka.doubaocdn.com/s/uphAGc6y6N',text:'热得很认真，凉得也很认真。'},
+    liqiu:{img:'https://aka.doubaocdn.com/s/nqC5bfQ9l5',text:'一片叶子，先知道了。'},
+    chushu:{img:'https://aka.doubaocdn.com/s/UvcdygQBoa',text:'暑气退场，晚风上台。'},
+    bailu:{img:'https://aka.doubaocdn.com/s/1SUjEZfV4C',text:'清早的草叶上，挂着一点点凉。'},
+    qiufen:{img:'https://aka.doubaocdn.com/s/qnbznaZd4B',text:'昼夜一样长，心事也一样平。'},
+    hanlu:{img:'https://aka.doubaocdn.com/s/ibz3OOXo4e',text:'露水凉了，要喝热的。'},
+    shuangjiang:{img:'https://aka.doubaocdn.com/s/D7h1wAwuVw',text:'霜落下来，柿子才甜。'},
+    lidong:{img:'https://aka.doubaocdn.com/s/OXvAahDXam',text:'冬天，从一碗热汤开始。'},
+    xiaoxue:{img:'https://aka.doubaocdn.com/s/1jfwVf30Q4',text:'雪下得很轻，像怕吵到谁。'},
+    daxue:{img:'https://aka.doubaocdn.com/s/eNH85O6hKK',text:'雪够厚了，可以堆一只羊。'},
+    dongzhi:{img:'https://aka.doubaocdn.com/s/rfVvlBrPCU',text:'冬至的汤圆，第一颗总是先给最小的那只。'},
+    yuandan:{img:'https://aka.doubaocdn.com/s/jht6FKECVa',text:'新的一年，第一页还空着。'},
+    chuxi:{img:'https://aka.doubaocdn.com/s/NnO1XmqCPV',text:'一年最后一顿饭，要吃得慢一点。'},
+    chunjie:{img:'https://aka.doubaocdn.com/s/Hz0QBjfxGw',text:'门口的对联贴歪了一点点，也很喜气。'},
+    yuanxiao:{img:'https://aka.doubaocdn.com/s/MGSzqqfR8s',text:'灯亮起来，年才算过完。'},
+    zhishu:{img:'https://aka.doubaocdn.com/s/jx2k9e2Th6',text:'种一棵小树，让它替我们慢慢长大。'},
+    dushu:{img:'https://aka.doubaocdn.com/s/ybzZsUfAUD',text:'书里的人，也在等我们路过。'},
+    laodong:{img:'https://aka.doubaocdn.com/s/0QqWWqGb88',text:'把家擦一遍，把假期留给明天。'},
+    ertong:{img:'https://aka.doubaocdn.com/s/M9EPbxUk1S',text:'长大以后，也要留一天当小孩。'},
+    duanwu:{img:'https://aka.doubaocdn.com/s/e4EaUn67Gw',text:'粽叶一拆，夏天就来了。'},
+    qixi:{img:'https://aka.doubaocdn.com/s/RoBOnUQ9D6',text:'一年见一次，也够甜。'},
+    jiaoshi:{img:'https://aka.doubaocdn.com/s/7FLsQUuWrr',text:'黑板上的字会擦掉，教过的话不会。'},
+    zhongqiu:{img:'https://aka.doubaocdn.com/s/RtYfs3zUrJ',text:'月亮很圆，桌子要坐满。'},
+    guoqing:{img:'https://aka.doubaocdn.com/s/yYTCtZ5B5k',text:'热闹的日子，挤一挤也开心。'},
+    chongyang:{img:'https://aka.doubaocdn.com/s/uFvETOD8uu',text:'登高那天，回头看看来路。'},
+    shengdan:{img:'https://aka.doubaocdn.com/s/u248lzAHBy',text:'树上的小灯，比礼物先亮。'}
+  };
+  /* 日常图池：没有节日的日子按日期取一张 */
+  var DAILY=[
+    {url:'https://aka.doubaocdn.com/s/3FxNaR80yP',who:'阿福',text:'早饭做好了，今天从香气开始。'},
+    {url:'https://aka.doubaocdn.com/s/pcoUbUHCAN',who:'全体',text:'一条毯子盖五只羊，谁也没说自己挤。'},
+    {url:'https://aka.doubaocdn.com/s/fcWU4U423e',who:'全体',text:'影子先动的手。'},
+    {url:'https://aka.doubaocdn.com/s/mmfolDvuQG',who:'全体',text:'床位是它们的，我们只是借住。'},
+    {url:'https://aka.doubaocdn.com/s/2otn74k07R',who:'铃铃',text:'说好给猫织条围巾，结果把猫也织了进去。'},
+    {url:'https://aka.doubaocdn.com/s/aSzcSnxVf6',who:'铃铃',text:'绕到第三圈，才发现少了一根针。'},
+    {url:'https://aka.doubaocdn.com/s/Cp1KcHm7sS',who:'阿福',text:'缝歪了，但扣得住了。'},
+    {url:'https://aka.doubaocdn.com/s/PuFUMlZgGJ',who:'阿福',text:'补丁是旧衣服的勋章。'},
+    {url:'https://aka.doubaocdn.com/s/JFQt7ZSVzK',who:'铃铃',text:'窗擦干净，屋子一下子亮了。'},
+    {url:'https://aka.doubaocdn.com/s/fBpSETxWog',who:'铃铃',text:'踮着脚挂小袜子，风把床单吹成一艘帆。'},
+    {url:'https://aka.doubaocdn.com/s/FqFAZ5nDmj',who:'铃铃',text:'太阳晒过的被子，晚上盖着会笑。'},
+    {url:'https://aka.doubaocdn.com/s/ytYV71iOUe',who:'铃铃',text:'被子太大，正好藏得住。'},
+    {url:'https://aka.doubaocdn.com/s/SpXH51e1K3',who:'阳台',text:'风在替谁晾衣服。'},
+    {url:'https://aka.doubaocdn.com/s/fjVc2kEbQS',who:'包包',text:'一把伞两个人，伞沿的雨滴都落进同一个水洼。'},
+    {url:'https://aka.doubaocdn.com/s/GdV4aXN8T9',who:'全体',text:'伞有点大，正好都装得下。'},
+    {url:'https://aka.doubaocdn.com/s/aF7cuRMubK',who:'包包',text:'玻璃上的水，把等人的时间拉长了。'},
+    {url:'https://aka.doubaocdn.com/s/FEOc2EUwQX',who:'家里',text:'有人回来过，又出门了。'},
+    {url:'https://aka.doubaocdn.com/s/Vjvrv7cTWS',who:'嘟嘟',text:'清晨的菜场，老板会顺手多塞一把葱。'},
+    {url:'https://aka.doubaocdn.com/s/hKMmNHBWwj',who:'全体',text:'一条街醒了，人就齐了。'},
+    {url:'https://aka.doubaocdn.com/s/Wgs2OcMogw',who:'阿福',text:'坡不长，三个人一起就上去了。'},
+    {url:'https://aka.doubaocdn.com/s/U4IiOLBjAa',who:'躲躲',text:'哭了一会儿，然后指对了方向。'},
+    {url:'https://aka.doubaocdn.com/s/2M6Bm7VDNU',who:'躲躲',text:'躲在这里，是怕被叫去干活。'},
+    {url:'https://aka.doubaocdn.com/s/EVXAYVtPhj',who:'躲躲',text:'家底就这么点，够用。'},
+    {url:'https://aka.doubaocdn.com/s/Un0UX0gAIn',who:'躲躲',text:'答案就在嘴边，手举得比课桌还高。'},
+    {url:'https://aka.doubaocdn.com/s/pK5HImfUlU',who:'躲躲',text:'一个喷嚏，桌上就变天了。'},
+    {url:'https://aka.doubaocdn.com/s/nCkjxuoRTw',who:'躲躲',text:'画歪了也没关系，先把整张纸画满。'},
+    {url:'https://aka.doubaocdn.com/s/URA0ymTGUp',who:'躲躲',text:'台灯亮到最后一页，答案是一点点磨出来的。'},
+    {url:'https://aka.doubaocdn.com/s/ME7lP8KbQk',who:'包包',text:'看着影子，觉得自己能读懂。'},
+    {url:'https://aka.doubaocdn.com/s/RqfDAVyuxw',who:'包包',text:'写不下去的时候，先看一会儿窗外。'},
+    {url:'https://aka.doubaocdn.com/s/3P3NVNvaZ3',who:'阿福',text:'加班到十一点，推门时那碗面还盖着盘子，热的。'},
+    {url:'https://aka.doubaocdn.com/s/xVEQhVXZ6Y',who:'阿福',text:'汤好了，人也凑近了。'},
+    {url:'https://aka.doubaocdn.com/s/yRcWDVL7c3',who:'阿福',text:'汤要滚了才下面，急不得。'},
+    {url:'https://aka.doubaocdn.com/s/dyn0TwbZE0',who:'家里',text:'有人先出门了，面还热过。'},
+    {url:'https://aka.doubaocdn.com/s/whURJH2VU7',who:'嘟嘟',text:'车窗替我记住了这一路。'},
+    {url:'https://aka.doubaocdn.com/s/beozfVpYoB',who:'嘟嘟',text:'一天里最安静的那五分钟。'},
+    {url:'https://aka.doubaocdn.com/s/cYOv29XQG4',who:'嘟嘟',text:'车窗上的城市一直在退，司机把广播调小了一点。'},
+    {url:'https://aka.doubaocdn.com/s/4uR9O5PTxl',who:'嘟嘟',text:'雾大得只剩对面这一只。'},
+    {url:'https://aka.doubaocdn.com/s/XJQ5kcjNAV',who:'嘟嘟',text:'早高峰的车厢里，小号在包里，梦在车上。'},
+    {url:'https://aka.doubaocdn.com/s/GFzPQ0GqEf',who:'包包',text:'领带系歪了，话却说到了点上。'},
+    {url:'https://aka.doubaocdn.com/s/MfV9TmRXeb',who:'包包',text:'本来只想做好的，结果被当众夸了一句。'},
+    {url:'https://aka.doubaocdn.com/s/uo2ZMy6U9U',who:'全体',text:'交付那一下，五只手同时举起来。'},
+    {url:'https://aka.doubaocdn.com/s/kFYhjPz1co',who:'包包',text:'数字不大，第一个念头是给家里转一点。'},
+    {url:'https://aka.doubaocdn.com/s/lmjBghRZx2',who:'糖糖',text:'会开到下午三点，糖糖的魂先溜出去晒太阳了。'},
+    {url:'https://aka.doubaocdn.com/s/rckYUZbAfJ',who:'糖糖',text:'数字不重要，站稳比较重要。'},
+    {url:'https://aka.doubaocdn.com/s/xgYXxpGMhc',who:'糖糖',text:'秤不会说谎，但糖糖的脚会悄悄往外挪一点。'},
+    {url:'https://aka.doubaocdn.com/s/7pwN2C9meV',who:'糖糖',text:'半夜的冰箱灯，是给馋虫开的那盏路灯。'},
+    {url:'https://aka.doubaocdn.com/s/xNZK9NvzzV',who:'阿福',text:'第一次自己开火，菜有点糊，但很香。'},
+    {url:'https://aka.doubaocdn.com/s/OXVJuHZIgi',who:'阿福',text:'中间那部分，叫火候。'},
+    {url:'https://aka.doubaocdn.com/s/fah8DdzU9a',who:'阿福',text:'照着视频学了三遍，端上桌时还是被夸了。'},
+    {url:'https://aka.doubaocdn.com/s/hnTSX35ySq',who:'糖糖',text:'材料摆好，才敢动火。'},
+    {url:'https://aka.doubaocdn.com/s/YS9hkPOT3F',who:'糖糖',text:'屋里都是麦子的味道，还是热的。'},
+    {url:'https://aka.doubaocdn.com/s/TU21B6xZA1',who:'糖糖',text:'面撒多了，但这一下很好看。'},
+    {url:'https://aka.doubaocdn.com/s/iY0uqWrMDf',who:'糖糖',text:'三秒，从期待到庆祝。'},
+    {url:'https://aka.doubaocdn.com/s/vY8w78HiLx',who:'糖糖',text:'瓜太大，得叫个人来一起切。'},
+    {url:'https://aka.doubaocdn.com/s/5Yhfs7QMSK',who:'阿福',text:'桌子小了点，人刚好。'},
+    {url:'https://aka.doubaocdn.com/s/jnFPQMGUvz',who:'全体',text:'接住了，今晚加菜。'},
+    {url:'https://aka.doubaocdn.com/s/vvMG8ohj2a',who:'糖糖',text:'只买一个，看了七个。'},
+    {url:'https://aka.doubaocdn.com/s/aGM73S7AQB',who:'铃铃',text:'购物车也是鼓，一根芹菜一根法棍就够了。'},
+    {url:'https://aka.doubaocdn.com/s/QsNhGyjRo2',who:'猫',text:'桌布外面是饭局，里面是我的。'},
+    {url:'https://aka.doubaocdn.com/s/Wq5KNUTrdW',who:'包包',text:'比了三张价签，省下的钱最后买了一罐猫罐头。'},
+    {url:'https://aka.doubaocdn.com/s/LnVrjWkO9P',who:'糖糖',text:'倒出来一枚一枚摆整齐，竟然真的攒满了。'},
+    {url:'https://aka.doubaocdn.com/s/Uf5mWvw4GN',who:'包包',text:'红包封了三次口，最后还是偷偷多塞了一张。'},
+    {url:'https://aka.doubaocdn.com/s/JIeVoO7puO',who:'包包',text:'装完才发现抽屉在侧面，螺丝还剩三颗。'},
+    {url:'https://aka.doubaocdn.com/s/QhrdwqY19F',who:'阿福',text:'箱子比我还高，里面只是四个碗。'},
+    {url:'https://aka.doubaocdn.com/s/dvZyrAkVBK',who:'铃铃',text:'一千片拼完，挂歪了一点，反而好看。'},
+    {url:'https://aka.doubaocdn.com/s/6MR5NHUII8',who:'全体',text:'箱子堆成一座山，猫先挑了最高的那只。'},
+    {url:'https://aka.doubaocdn.com/s/TKOFYVtqsp',who:'全体',text:'门缝里那点光，暴露了全部计划。'},
+    {url:'https://aka.doubaocdn.com/s/cJGvUEWmUn',who:'全体',text:'蜡烛一吹，愿望先别说出来。'},
+    {url:'https://aka.doubaocdn.com/s/kVugSoGFp1',who:'全体',text:'东西还没拆完，先把灯打开。'},
+    {url:'https://aka.doubaocdn.com/s/OCM6eVfmdn',who:'铃铃',text:'剪歪的角，正好挂窗花。'},
+    {url:'https://aka.doubaocdn.com/s/d4RLcS8MEF',who:'铃铃',text:'灯串一挂，阳台就成了另一个地方。'},
+    {url:'https://aka.doubaocdn.com/s/IoOBPKAMVt',who:'铃铃',text:'同一扇窗，两个时辰。'},
+    {url:'https://aka.doubaocdn.com/s/3RkG2LFG6n',who:'全体',text:'沙发底下是另一个世界，扫出来的全是故事。'},
+    {url:'https://aka.doubaocdn.com/s/ku2UZzC0QR',who:'包包',text:'摆整齐的那一刻，心里也齐了。'},
+    {url:'https://aka.doubaocdn.com/s/CIGeRfmUYQ',who:'全体',text:'白墙刷完，羊也白了半边。'},
+    {url:'https://aka.doubaocdn.com/s/iFv9YULdVx',who:'铃铃',text:'装了两大袋，腾出来的地方，心里也腾了一块。'},
+    {url:'https://aka.doubaocdn.com/s/VrKVpHfo9G',who:'铃铃',text:'点心递过去，话却说不完整，就挥了挥手。'},
+    {url:'https://aka.doubaocdn.com/s/vOYKqDRq7n',who:'全体',text:'一前一后抬着，脚步自然就对上了。'},
+    {url:'https://aka.doubaocdn.com/s/u7OaiVqotT',who:'阿福',text:'递过去的时候，手比话快。'},
+    {url:'https://aka.doubaocdn.com/s/brPRDG1wdX',who:'糖糖',text:'多做了一份，正好。'},
+    {url:'https://aka.doubaocdn.com/s/UCxpmpodxK',who:'阿福',text:'两个人抬上六楼，谁也没先喊累。'},
+    {url:'https://aka.doubaocdn.com/s/wSnUJN1p9d',who:'阿福',text:'存了很久的一笔，换来一件让日子变轻的东西。'},
+    {url:'https://aka.doubaocdn.com/s/8XePjHupkP',who:'嘟嘟',text:'在楼道练号，第一位听众是邻居家那只猫。'},
+    {url:'https://aka.doubaocdn.com/s/MJzowAzqCq',who:'嘟嘟',text:'第一个音有点抖，第二个就稳了。'},
+    {url:'https://aka.doubaocdn.com/s/Ym8SUB3ZRS',who:'嘟嘟',text:'灯一亮，手抖是抖的，号还是吹上去了。'},
+    {url:'https://aka.doubaocdn.com/s/MqINwLXjCr',who:'嘟嘟',text:'拍糊了，但我知道那一刻它在发光。'},
+    {url:'https://aka.doubaocdn.com/s/mPfzLUtVn8',who:'嘟嘟',text:'一个音没错，猫也给面子听完了。'},
+    {url:'https://aka.doubaocdn.com/s/r1pGCU5TPp',who:'阿福',text:'没带伞的那天，总有人多带一把。'},
+    {url:'https://aka.doubaocdn.com/s/UVBs2kyYL8',who:'阿福',text:'伞跑得比我快。'},
+    {url:'https://aka.doubaocdn.com/s/1L0kV2DUAd',who:'铃铃',text:'发烧那天，整个世界都慢了，连雪都落得轻。'},
+    {url:'https://aka.doubaocdn.com/s/Ixo7k0aR7s',who:'全体',text:'走廊的灯很亮，握着手就不那么怕了。'},
+    {url:'https://aka.doubaocdn.com/s/9GiesAzJfl',who:'躲躲',text:'嘴巴张到最大，眼睛闭到最紧。'},
+    {url:'https://aka.doubaocdn.com/s/kVUJOmlOUU',who:'躲躲',text:'剪歪了，两天就长回来了。'},
+    {url:'https://aka.doubaocdn.com/s/rldzHtHZyc',who:'阿福',text:'扳手一转，水柱先喷了自己一脸。'},
+    {url:'https://aka.doubaocdn.com/s/XAH8v0bZXy',who:'全体',text:'猫在树上不肯下来，谁也不敢先笑出声。'},
+    {url:'https://aka.doubaocdn.com/s/RTVksiDmYN',who:'躲躲',text:'这么小一只，居然会打呼。'},
+    {url:'https://aka.doubaocdn.com/s/l6JV6yWzkr',who:'躲躲',text:'说好只喂一顿，结果猫碗和猫窝都买了。'},
+    {url:'https://aka.doubaocdn.com/s/cXN9wPsnGZ',who:'猫',text:'从纸箱到沙发，只用了四格。'},
+    {url:'https://aka.doubaocdn.com/s/e9QWLWTZDM',who:'猫',text:'从下往上看，世界全是腿。'},
+    {url:'https://aka.doubaocdn.com/s/HybuZXLVeA',who:'躲躲',text:'剪了三个洞，猫验收通过。'},
+    {url:'https://aka.doubaocdn.com/s/GW3kObFgre',who:'猫',text:'最高的位置，看得最清楚。'},
+    {url:'https://aka.doubaocdn.com/s/P2pIUVkDvw',who:'猫',text:'这个袋子归我了。'},
+    {url:'https://aka.doubaocdn.com/s/iw9pFMNDSJ',who:'猫',text:'床底下，是另一个时区。'},
+    {url:'https://aka.doubaocdn.com/s/P8Rp2K4hOY',who:'铃铃',text:'猫不肯吃饭的那天，家里安静得反常。'},
+    {url:'https://aka.doubaocdn.com/s/1Fso8eNgmh',who:'躲躲',text:'阳台上第一颗小番茄，红得刚刚好。'},
+    {url:'https://aka.doubaocdn.com/s/zva1pIKzLE',who:'躲躲',text:'一篮番茄和辣椒，够分给两家。'},
+    {url:'https://aka.doubaocdn.com/s/M0Dxxmf7fI',who:'铃铃',text:'有一盆没活下来，另一盆冒了新芽。'},
+    {url:'https://aka.doubaocdn.com/s/A1Pe2YUuYI',who:'铃铃',text:'顺手浇了楼下的树，它记得。'},
+    {url:'https://aka.doubaocdn.com/s/WAInAUoWGC',who:'全体',text:'一整个夏天的凉快，就这么一块。'},
+    {url:'https://aka.doubaocdn.com/s/hKsUJYu1gE',who:'糖糖',text:'本来只看一页，醒来天就黑了。'},
+    {url:'https://aka.doubaocdn.com/s/9holWkwUV2',who:'包包',text:'灯下这一页，比白天清楚。'},
+    {url:'https://aka.doubaocdn.com/s/PLTjxvPFSU',who:'包包',text:'最后一页翻过去，光正好落在封面上。'},
+    {url:'https://aka.doubaocdn.com/s/1fTc6Phbsz',who:'包包',text:'照片一张张贴好，故事就排好了队。'},
+    {url:'https://aka.doubaocdn.com/s/MVJsmEUar7',who:'躲躲',text:'水里的那只，先起飞了。'},
+    {url:'https://aka.doubaocdn.com/s/A4iWxqt4MZ',who:'躲躲',text:'摔了两次，第三次就不让人扶了。'},
+    {url:'https://aka.doubaocdn.com/s/FyJwvvCG3w',who:'阿福',text:'链条掉了，鼻子黑了，车又活了。'},
+    {url:'https://aka.doubaocdn.com/s/ZKsUJYVUzK',who:'阿福',text:'旧椅子刷了三遍，颜色比新的还亮。'},
+    {url:'https://aka.doubaocdn.com/s/xLFNLraVUd',who:'阿福',text:'骑车回家那段路，是一天里最好听的一段。'},
+    {url:'https://aka.doubaocdn.com/s/58CmX0fsLb',who:'阿福',text:'差一点点，垫个凳子就行。'},
+    {url:'https://aka.doubaocdn.com/s/RsIU5WNEgW',who:'阿福',text:'灯亮的那一下，觉得自己什么都能修。'},
+    {url:'https://aka.doubaocdn.com/s/ZpBMLc3EbG',who:'阿福',text:'一排车扶正，最后一辆还站不太稳。'},
+    {url:'https://aka.doubaocdn.com/s/C9eiPu4Uxd',who:'阿福',text:'后视镜调了三次，油门还是不敢多踩。'},
+    {url:'https://aka.doubaocdn.com/s/HeV5oucczW',who:'包包',text:'草稿比成稿更像我。'},
+    {url:'https://aka.doubaocdn.com/s/6XNlEiOFsU',who:'包包',text:'写下的字比说出口的慢，也留得久一点。'},
+    {url:'https://aka.doubaocdn.com/s/4D6d5vKBcR',who:'嘟嘟',text:'地图拿反了，但风景对了，就都不算走错。'},
+    {url:'https://aka.doubaocdn.com/s/u3luCXP158',who:'包包',text:'摆出来才知道，其实不用带这么多。'},
+    {url:'https://aka.doubaocdn.com/s/1j6Xw03Ulg',who:'包包',text:'把一周叠成几卷，能带走的就这些。'},
+    {url:'https://aka.doubaocdn.com/s/TaabDjXBvX',who:'全体',text:'窗外的风景一直在换，行李里装的全是想带上的。'},
+    {url:'https://aka.doubaocdn.com/s/2uoV5vc9Np',who:'嘟嘟',text:'湖面比我先笑。'},
+    {url:'https://aka.doubaocdn.com/s/OkEpFGWdEv',who:'嘟嘟',text:'第一次见海，先脱鞋，再尖叫。'},
+    {url:'https://aka.doubaocdn.com/s/UiVxOTReHe',who:'躲躲',text:'第一次不怕水，是因为旁边有人扶着。'},
+    {url:'https://aka.doubaocdn.com/s/V2IIUJVyQA',who:'全体',text:'风筝挂住了，叠着也要够下来。'},
+    {url:'https://aka.doubaocdn.com/s/tsfUavdgZg',who:'全体',text:'牌子上的名字写歪了，但一眼就看见。'},
+    {url:'https://aka.doubaocdn.com/s/4V9boCL0Yv',who:'全体',text:'过了安检别回头，回头会更想哭。'},
+    {url:'https://aka.doubaocdn.com/s/K0bS5FkOU6',who:'全体',text:'村口的狗比谁都先认出我们。'},
+    {url:'https://aka.doubaocdn.com/s/9PTcdZR7yj',who:'全体',text:'寿面很长，最大的那碗先推给了他。'},
+    {url:'https://aka.doubaocdn.com/s/0ePB5r6hTq',who:'全体',text:'撒花的时候，比自己办事还紧张。'},
+    {url:'https://aka.doubaocdn.com/s/Og4sjTTFsp',who:'包包',text:'排队排到中午，出来时把手握得更紧了。'},
+    {url:'https://aka.doubaocdn.com/s/xqs4ER0sdV',who:'嘟嘟',text:'一个人也要把饺子包完，电视开着听着响。'},
+    {url:'https://aka.doubaocdn.com/s/MZouV1x6pj',who:'糖糖',text:'对面摆了个玩偶，锅里照样热闹。'},
+    {url:'https://aka.doubaocdn.com/s/suPSWZAtpA',who:'全体',text:'队尾那只被灌木挂住了，前面那只回头拉它一把。'},
+    {url:'https://aka.doubaocdn.com/s/2o10NZjf4Q',who:'全体',text:'摊开看一遍，才敢出发。'},
+    {url:'https://aka.doubaocdn.com/s/8vaOLV5xLa',who:'全体',text:'棉花糖烤糊了，星星倒是看够了。'},
+    {url:'https://aka.doubaocdn.com/s/GhqqKFRRfe',who:'全体',text:'凌晨三点出发，就为了那十分钟。'},
+    {url:'https://aka.doubaocdn.com/s/wObbRxzaJr',who:'全体',text:'一天里最好的十分钟，在屋顶上。'},
+    {url:'https://aka.doubaocdn.com/s/xMd7WMDROl',who:'躲躲',text:'门推不开，就先开一条缝看看。'},
+    {url:'https://aka.doubaocdn.com/s/mJMBvILEgD',who:'全体',text:'雪落在围巾上不化，谁也没舍得先回屋。'},
+    {url:'https://aka.doubaocdn.com/s/8VM4Nq9wV9',who:'全体',text:'那条路是几把扫帚扫出来的。'},
+    {url:'https://aka.doubaocdn.com/s/Rike5PBmZx',who:'全体',text:'走的人不在，路还在。'},
+    {url:'https://aka.doubaocdn.com/s/Fy8Hfspw6s',who:'全体',text:'灯灭了，话反倒多了起来。'},
+    {url:'https://aka.doubaocdn.com/s/dz2yspIfEl',who:'全体',text:'天花板上的星星，是我们贴的。'},
+    {url:'https://aka.doubaocdn.com/s/VXZ2BLYvtZ',who:'躲躲',text:'这一页看完就睡，说第四遍了。'},
+    {url:'https://aka.doubaocdn.com/s/ZEIB2zKw3V',who:'嘟嘟',text:'冷到发蓝的一夜，屋里还有一盏灯。'},
+    {url:'https://aka.doubaocdn.com/s/np6tbaVV37',who:'躲躲',text:'数到第三只羊，自己先睡着了。'},
+    {url:'https://aka.doubaocdn.com/s/Jk7mgNspZQ',who:'全体',text:'倒数三秒，谁也没看手机。'},
+    {url:'https://aka.doubaocdn.com/s/iypcYeEL4B',who:'全体',text:'蛋糕塌了，但我们笑得很响。'}
+  ];
+
+
+  var NAMES={
+    yuandan:'元旦',chuxi:'除夕',chunjie:'春节',yuanxiao:'元宵',duanwu:'端午',qixi:'七夕',
+    zhongqiu:'中秋',chongyang:'重阳',zhishu:'植树节',dushu:'世界读书日',laodong:'劳动节',
+    ertong:'儿童节',jiaoshi:'教师节',guoqing:'国庆',shengdan:'圣诞'
+  };
+  /* 农历节日（2026—2030），除夕、春节、元宵、端午、七夕、中秋、重阳 */
+  var LUNAR={
+    2026:{chuxi:[2,16],chunjie:[2,17],yuanxiao:[3,3],duanwu:[6,19],qixi:[8,19],zhongqiu:[9,25],chongyang:[10,18]},
+    2027:{chuxi:[2,5],chunjie:[2,6],yuanxiao:[2,20],duanwu:[6,9],qixi:[8,8],zhongqiu:[9,15],chongyang:[10,8]},
+    2028:{chuxi:[1,25],chunjie:[1,26],yuanxiao:[2,9],duanwu:[5,28],qixi:[8,26],zhongqiu:[10,3],chongyang:[10,26]},
+    2029:{chuxi:[2,12],chunjie:[2,13],yuanxiao:[2,27],duanwu:[6,16],qixi:[8,16],zhongqiu:[9,22],chongyang:[10,16]},
+    2030:{chuxi:[2,2],chunjie:[2,3],yuanxiao:[2,17],duanwu:[6,5],qixi:[8,5],zhongqiu:[9,12],chongyang:[10,5]}
+  };
+  var LUNAR_ORDER=['chuxi','chunjie','yuanxiao','duanwu','qixi','zhongqiu','chongyang'];
+  var FIXED=[[1,1,'yuandan'],[3,12,'zhishu'],[4,23,'dushu'],[5,1,'laodong'],[6,1,'ertong'],
+             [9,10,'jiaoshi'],[10,1,'guoqing'],[12,25,'shengdan']];
+  function festOf(d){
+    var y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate(),i,k,L=LUNAR[y];
+    if(L){for(i=0;i<LUNAR_ORDER.length;i++){k=LUNAR_ORDER[i];
+      if(L[k]&&L[k][0]===m&&L[k][1]===dd&&CAL[k])return {name:NAMES[k],img:CAL[k].img,text:CAL[k].text};}}
+    for(i=0;i<FIXED.length;i++){k=FIXED[i];
+      if(k[0]===m&&k[1]===dd&&CAL[k[2]])return {name:NAMES[k[2]],img:CAL[k[2]].img,text:CAL[k[2]].text};}
+    for(i=0;i<TERMS.length;i++){k=TERMS[i];
+      if(k[2]===m&&termDay(y,k[3])===dd&&CAL[k[0]])return {name:k[1],img:CAL[k[0]].img,text:CAL[k[0]].text};}
+    return null;
+  }
+
+  /* 封面兜底用的四季大图（?scene=id 预览，?scene=off 关闭） */
+  var SCENES=[
+    {id:'dongzhi',name:'冬 · 长夜',from:1221,to:1224,img:'https://aka.doubaocdn.com/s/rfVvlBrPCU'},
+    {id:'shengdan',name:'冬 · 灯火',from:1225,to:1231,img:'https://aka.doubaocdn.com/s/u248lzAHBy'},
+    {id:'yuandan',name:'冬 · 新岁',from:101,to:120,img:'https://aka.doubaocdn.com/s/jht6FKECVa'},
+    {id:'chunjie',name:'年 · 团圆',from:121,to:220,img:'https://aka.doubaocdn.com/s/Hz0QBjfxGw'},
+    {id:'chunfen',name:'春 · 花开',from:221,to:430,img:'https://aka.doubaocdn.com/s/60BVGqdOv6'},
+    {id:'duanwu',name:'夏 · 初盛',from:501,to:621,img:'https://aka.doubaocdn.com/s/e4EaUn67Gw'},
+    {id:'xiazhi',name:'夏 · 长日',from:622,to:831,img:'https://aka.doubaocdn.com/s/ipfNMX7axy'},
+    {id:'zhongqiu',name:'秋 · 月圆',from:901,to:1020,img:'https://aka.doubaocdn.com/s/RtYfs3zUrJ'},
+    {id:'shuangjiang',name:'秋 · 霜色',from:1021,to:1220,img:'https://aka.doubaocdn.com/s/D7h1wAwuVw'}
+  ];
+
+  (function(){
+    var d=new Date();d.setHours(0,0,0,0);
+    var y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate(),key=m*100+dd;
+    var qDay=/day=(\d+)/.exec(location.search),qScene=/scene=(\w+)/.exec(location.search),
+        qFest=/fest=(\w+)/.exec(location.search);
+    var fest=festOf(d);
+    var doy=Math.floor((d-new Date(y,0,0))/86400000);
+    /* 节日/节气优先，否则按日期从日常图池里取一张（同一天永远同一张） */
+    var item,it,i;
+    if(qFest&&CAL[qFest[1]]){
+      var fk=qFest[1],fn=NAMES[fk]||'';
+      if(!fn){for(i=0;i<TERMS.length;i++)if(TERMS[i][0]===fk){fn=TERMS[i][1];break;}}
+      item={name:fn,img:CAL[fk].img,text:CAL[fk].text,who:''};
+    }else if(fest&&!qDay){item={name:fest.name,img:fest.img,text:fest.text,who:''};}
+    else{it=DAILY[(qDay?parseInt(qDay[1],10):doy)%DAILY.length];
+      item={name:'',img:it.url,text:it.text,who:it.who};}
+
+    /* 封面背景 */
+    var cv=document.getElementById('cover'),occ=document.getElementById('coverOcc');
+    function paintCover(url,name){
+      var im=new Image();
+      im.onload=function(){
+        cv.style.backgroundImage='linear-gradient(180deg,rgba(120,26,20,.30) 0%,rgba(150,38,30,.18) 42%,rgba(90,20,14,.72) 100%),url('+url+')';
+        cv.style.backgroundSize='cover';cv.style.backgroundPosition='center';
+      };
+      im.src=url;
+      if(occ)occ.textContent=name;
+    }
+    if(!(qScene&&qScene[1]==='off')){
+      if(qScene){
+        for(i=0;i<SCENES.length;i++)if(SCENES[i].id===qScene[1]){paintCover(SCENES[i].img,SCENES[i].name);break;}
+      }else if(fest){
+        paintCover(fest.img,'今日 · '+fest.name);
+      }else{
+        for(i=0;i<SCENES.length;i++){
+          if(key>=SCENES[i].from&&key<=SCENES[i].to){paintCover(SCENES[i].img,SCENES[i].name);break;}
+        }
+      }
+    }
+
+    /* 日常页 */
+    var dp=document.getElementById('dayPage'),dpImg=document.getElementById('dpImg'),
+        dpName=document.getElementById('dpName'),dpTxt=document.getElementById('dpTxt'),
+        dpDate=document.getElementById('dpDate'),toCard=document.getElementById('toCard'),
+        dailyBtn=document.getElementById('dailyBtn'),filled=false;
+    var WD=['周日','周一','周二','周三','周四','周五','周六'];
+    function fill(){
+      if(filled)return;filled=true;
+      dpImg.src=item.img;
+      dpName.textContent=item.name?('今日 · '+item.name):('今日小事 · '+item.who);
+      dpTxt.textContent=item.text;
+      dpDate.textContent=m+'月'+dd+'日 · '+WD[d.getDay()];
+    }
+    function showDay(on){if(on){fill();dp.classList.add('on');}else{dp.classList.remove('on');}}
+    if(dailyBtn)dailyBtn.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();showDay(true);});
+    if(toCard)toCard.addEventListener('click',function(e){e.stopPropagation();showDay(false);cv.classList.remove('hide');});
+
+    /* 全部图集 */
+    var gal=document.getElementById('gal'),galGrid=document.getElementById('galGrid'),
+        galView=document.getElementById('galView'),gvImg=document.getElementById('gvImg'),
+        gvWho=document.getElementById('gvWho'),gvTxt=document.getElementById('gvTxt'),
+        gvIdx=document.getElementById('gvIdx'),galBuilt=false,gIdx=0;
+    function buildGal(){
+      if(galBuilt)return;galBuilt=true;
+      var h='',k;
+      for(k=0;k<DAILY.length;k++){
+        h+='<button class="gi" data-i="'+k+'"><img loading="lazy" decoding="async" src="'+DAILY[k].url+'" alt=""><span>'+(k+1)+'</span></button>';
+      }
+      galGrid.innerHTML=h;galN.textContent=DAILY.length;
+    }
+    function openGal(){buildGal();gal.classList.add('on');}
+    function closeGal(){gal.classList.remove('on');galView.classList.remove('on');}
+    function showGv(i){
+      gIdx=(i+DAILY.length)%DAILY.length;
+      var it=DAILY[gIdx];
+      gvImg.src=it.url;gvWho.textContent='今日小事 · '+it.who;gvTxt.textContent=it.text;
+      gvIdx.textContent=(gIdx+1)+' / '+DAILY.length;
+      galView.classList.add('on');
+    }
+    var galN=document.getElementById('galN');
+    if(document.getElementById('toAll'))document.getElementById('toAll').addEventListener('click',function(e){e.stopPropagation();e.preventDefault();openGal();});
+    if(document.getElementById('stageAll'))document.getElementById('stageAll').addEventListener('click',function(e){e.stopPropagation();e.preventDefault();openGal();});
+    if(document.getElementById('coverAll'))document.getElementById('coverAll').addEventListener('click',function(e){e.stopPropagation();e.preventDefault();openGal();});
+    document.getElementById('galX').addEventListener('click',function(e){e.stopPropagation();closeGal();});
+    galGrid.addEventListener('click',function(e){
+      var t=e.target,b=t;
+      while(b&&b!==galGrid&&!(b.className&&(' '+b.className+' ').indexOf(' gi ')>-1))b=b.parentNode;
+      if(!b||b===galGrid)return;
+      showGv(parseInt(b.getAttribute('data-i'),10));
+    });
+    galView.addEventListener('click',function(e){if(e.target===galView)galView.classList.remove('on');});
+    document.getElementById('gvPrev').addEventListener('click',function(e){e.stopPropagation();showGv(gIdx-1);});
+    document.getElementById('gvNext').addEventListener('click',function(e){e.stopPropagation();showGv(gIdx+1);});
+    var gsx=0;
+    galView.addEventListener('touchstart',function(e){gsx=e.touches[0].clientX;},{passive:true});
+    galView.addEventListener('touchend',function(e){
+      var dx=e.changedTouches[0].clientX-gsx;
+      if(Math.abs(dx)>40)showGv(gIdx+(dx<0?1:-1));
+    },{passive:true});
+    /* 入口显隐：默认隐藏，带 ?entry=1 / ?all=1 / ?gal=N 才出现 */
+    var qs=location.search;
+    var qEntry=/[?&]entry=1/.test(qs)||/[?&]all=1/.test(qs)||/[?&]gal=/.test(qs);
+    if(qEntry)document.body.classList.add('entry-on');
+    if(/[?&]all=1/.test(qs))openGal();
+    var qgv=qs.match(/[?&]gal=(\d+)/);
+    if(qgv){openGal();showGv(parseInt(qgv[1],10));}
+
+    /* 2027 春节（2/6）当天仍以贺卡开页，次日起默认进日常页 */
+    if(d>new Date(2027,1,6)){cv.classList.add('hide');showDay(true);}
+    if(qDay||qFest)showDay(true);   /* ?day=N / ?fest=id 直接看日常页 */
+  })();
+
   /* 开场 */
   var opened=false;
   document.getElementById('openBtn').addEventListener('click',function(){
