@@ -1559,8 +1559,8 @@
     function paintCover(url,name){
       var im=new Image();
       im.onload=function(){
-        cv.style.backgroundImage='linear-gradient(180deg,rgba(120,26,20,.30) 0%,rgba(150,38,30,.18) 42%,rgba(90,20,14,.72) 100%),url('+url+')';
-        cv.style.backgroundSize='cover';cv.style.backgroundPosition='center';
+        cv.style.backgroundImage='linear-gradient(180deg,rgba(120,26,20,.58) 0%,rgba(150,38,30,.30) 42%,rgba(90,20,14,.72) 100%),url('+url+')';
+        cv.style.backgroundSize='cover';cv.style.backgroundPosition='center bottom';
       };
       im.src=url;
       if(occ)occ.textContent=name;
@@ -1592,7 +1592,7 @@
     }
     function showDay(on){if(on){fill();dp.classList.add('on');}else{dp.classList.remove('on');}}
     if(dailyBtn)dailyBtn.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();showDay(true);});
-    if(toCard)toCard.addEventListener('click',function(e){e.stopPropagation();showDay(false);cv.classList.remove('hide');});
+    if(toCard)toCard.addEventListener('click',function(e){e.stopPropagation();showDay(false);});
 
   /* 全部图集 */
     var gal=document.getElementById('gal'),galGrid=document.getElementById('galGrid'),
