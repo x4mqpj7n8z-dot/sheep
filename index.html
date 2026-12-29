@@ -641,10 +641,10 @@
   var bgm=document.getElementById('bgm'),meeh=document.getElementById('meeh'),musicBtn=document.getElementById('musicBtn'),musicOn=false;
   /* 四季 / 节日背景音乐：节日优先，否则按当前季节，兜底用默认曲 */
   var BGM_SRC={
-    winter:'https://aka.doubaocdn.com/s/ZP59b888n6',
-    spring:'https://aka.doubaocdn.com/s/OKu2Hx4Oju',
-    summer:'https://aka.doubaocdn.com/s/7l3gKBPv63',
-    autumn:'https://aka.doubaocdn.com/s/JWpsxw6Lew',
+    winter:'audio/bgm_winter.m4a',
+    spring:'audio/bgm_spring.m4a',
+    summer:'audio/bgm_summer.m4a',
+    autumn:'audio/bgm_autumn.m4a',
     default:bgm.getAttribute('src')
   };
   var FEST_BGM={chuxi:'winter',chunjie:'winter',yuanxiao:'winter',yuandan:'winter',shengdan:'winter',
@@ -662,7 +662,7 @@
   function applyBgm(){
     if(!bgm)return;
     var src=BGM_SRC[pickBgmKey()];
-    if(bgm.getAttribute('src')!==src)bgm.src=src;
+    if(bgm.getAttribute('src')!==src){bgm.src=src;if(bgm.load)bgm.load();}
   }
   var actx=null;
   function audio(){
