@@ -639,6 +639,31 @@
 
   /* 音频 */
   var bgm=document.getElementById('bgm'),meeh=document.getElementById('meeh'),musicBtn=document.getElementById('musicBtn'),musicOn=false;
+  /* 四季 / 节日背景音乐：节日优先，否则按当前季节，兜底用默认曲 */
+  var BGM_SRC={
+    winter:'https://aka.doubaocdn.com/s/ZP59b888n6',
+    spring:'https://aka.doubaocdn.com/s/OKu2Hx4Oju',
+    summer:'https://aka.doubaocdn.com/s/7l3gKBPv63',
+    autumn:'https://aka.doubaocdn.com/s/JWpsxw6Lew',
+    default:bgm.getAttribute('src')
+  };
+  var FEST_BGM={chuxi:'winter',chunjie:'winter',yuanxiao:'winter',yuandan:'winter',shengdan:'winter',
+    zhishu:'spring',dushu:'spring',laodong:'spring',qingming:'spring',
+    duanwu:'summer',ertong:'summer',
+    qixi:'autumn',zhongqiu:'autumn',chongyang:'autumn',guoqing:'autumn',jiaoshi:'autumn'};
+  function pickBgmKey(){
+    var qf=/[?&]fest=(\w+)/.exec(location.search);
+    var f=null;
+    if(qf&&CAL[qf[1]])f={id:qf[1]};
+    else{try{f=festOf(new Date());}catch(e){f=null;}}
+    if(f&&f.id&&FEST_BGM[f.id])return FEST_BGM[f.id];
+    return (typeof season!=='undefined'&&BGM_SRC[season])?season:'default';
+  }
+  function applyBgm(){
+    if(!bgm)return;
+    var src=BGM_SRC[pickBgmKey()];
+    if(bgm.getAttribute('src')!==src)bgm.src=src;
+  }
   var actx=null;
   function audio(){
     try{
@@ -670,7 +695,7 @@
   }
   function toggleMusic(on){
     musicOn=on;
-    if(on){var p=bgm.play();if(p&&p.catch)p.catch(function(){});musicBtn.textContent='♪';musicBtn.classList.add('on');}
+    if(on){applyBgm();var p=bgm.play();if(p&&p.catch)p.catch(function(){});musicBtn.textContent='♪';musicBtn.classList.add('on');}
     else{bgm.pause();musicBtn.textContent='🔇';musicBtn.classList.remove('on');}
   }
   musicBtn.addEventListener('click',function(e){e.stopPropagation();toggleMusic(!musicOn);});
@@ -1511,11 +1536,11 @@
   function festOf(d){
     var y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate(),i,k,L=LUNAR[y];
     if(L){for(i=0;i<LUNAR_ORDER.length;i++){k=LUNAR_ORDER[i];
-      if(L[k]&&L[k][0]===m&&L[k][1]===dd&&CAL[k])return {name:NAMES[k],img:CAL[k].img,text:CAL[k].text};}}
+      if(L[k]&&L[k][0]===m&&L[k][1]===dd&&CAL[k])return {id:k,name:NAMES[k],img:CAL[k].img,text:CAL[k].text};}}
     for(i=0;i<FIXED.length;i++){k=FIXED[i];
-      if(k[0]===m&&k[1]===dd&&CAL[k[2]])return {name:NAMES[k[2]],img:CAL[k[2]].img,text:CAL[k[2]].text};}
+      if(k[0]===m&&k[1]===dd&&CAL[k[2]])return {id:k[2],name:NAMES[k[2]],img:CAL[k[2]].img,text:CAL[k[2]].text};}
     for(i=0;i<TERMS.length;i++){k=TERMS[i];
-      if(k[2]===m&&termDay(y,k[3])===dd&&CAL[k[0]])return {name:k[1],img:CAL[k[0]].img,text:CAL[k[0]].text};}
+      if(k[2]===m&&termDay(y,k[3])===dd&&CAL[k[0]])return {id:k[0],name:k[1],img:CAL[k[0]].img,text:CAL[k[0]].text};}
     return null;
   }
 
